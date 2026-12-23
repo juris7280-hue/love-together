@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="lv">
 <head>
@@ -34,7 +35,7 @@ padding:18px;overflow:auto;font-family:Arial
 .room-box,.section-box{
 max-width:700px;margin:20px auto;padding:22px;
 border:2px solid #ed55bb;border-radius:22px;
-background:linear-gradient(145deg,#390044,#180020);
+background:linear-gradient(145deg,#390044,#180020)
 }
 h2{color:#ffd36b;text-align:center}
 .room-close,.section-close,.action-button{
@@ -52,7 +53,7 @@ border-radius:12px;background:#4b124e;color:white;cursor:pointer
 .room-tabs button.active{background:#a52c91;border-color:#ffd36b}
 .room-card{
 padding:14px;margin:10px 0;border:1px solid #e65bc0;
-border-radius:14px;background:#4b124e;
+border-radius:14px;background:#4b124e
 }
 .room-card h3{margin:0 0 7px}
 .room-card p{line-height:1.4;margin:6px 0 12px}
@@ -68,8 +69,7 @@ border-radius:12px;background:#2b1039;line-height:1.5
 #chatArea{display:none;margin-top:18px}
 #chatMessages{
 height:180px;overflow:auto;background:#210b30;
-padding:12px;border-radius:12px;margin:15px 0;
-line-height:1.4
+padding:12px;border-radius:12px;margin:15px 0;line-height:1.4
 }
 #chatInput,#nickname{
 width:100%;padding:12px;border-radius:10px;
@@ -100,7 +100,7 @@ background:#4b124e;color:white;font-size:16px;cursor:pointer
 
 <div class="design">
 <img src="Love%20Together_%20Iepaz%C4%AB%C5%A1an%C4%81s%20bez%20robe%C5%BE%C4%81m.png"
-alt="Love Together — oriģinālais dizains">
+alt="Love Together">
 
 <button class="hotspot menu" aria-label="Izvēlne" onclick="openPanel('menu')"></button>
 <button class="hotspot language" aria-label="Valoda" onclick="openPanel('language')"></button>
@@ -109,7 +109,7 @@ alt="Love Together — oriģinālais dizains">
 <button class="hotspot notifications" aria-label="Paziņojumi" onclick="openPanel('notifications')"></button>
 <button class="hotspot messages" aria-label="Ziņas" onclick="openPanel('messages')"></button>
 <button class="hotspot profile" aria-label="Profils" onclick="openPanel('profile')"></button>
-<button class="hotspot profiles" aria-label="Ieteiktie profili" onclick="openPanel('profiles')"></button>
+<button class="hotspot profiles" aria-label="Profili" onclick="openPanel('profiles')"></button>
 <button class="hotspot rooms" aria-label="Istabas" onclick="openRooms()"></button>
 <button class="hotspot compatibility" aria-label="Saderība" onclick="openSection('compatibilityWindow')"></button>
 <button class="hotspot spark" aria-label="Dzirksts" onclick="openSection('sparkWindow')"></button>
@@ -119,111 +119,77 @@ alt="Love Together — oriģinālais dizains">
 <button class="hotspot gift-bottom" aria-label="Dāvanas" onclick="openPanel('gifts')"></button>
 </div>
 
-<!-- ISTABAS -->
 <div class="room-window" id="roomWindow">
 <div class="room-box">
 <button class="room-close" onclick="closeAllSections()">✕</button>
-<h2>❤️ Istabas</h2>
-<p class="room-intro">Izvēlies, kā vēlies sarunāties!</p>
+<h2 id="roomsTitle"></h2>
+<p class="room-intro" id="roomsIntro"></p>
 
 <div class="room-tabs">
-<button class="active" onclick="showRoomTab('publicTab',this)">💬 Parastās istabas</button>
-<button onclick="showRoomTab('anonymousTab',this)">🌍 Anonīmais čats</button>
-<button onclick="showRoomTab('privateTab',this)">✉️ Privātās ziņas</button>
+<button id="tabPublic" class="active" onclick="showRoomTab('publicTab',this)">💬</button>
+<button id="tabAnonymous" onclick="showRoomTab('anonymousTab',this)">🌍</button>
+<button id="tabPrivate" onclick="showRoomTab('privateTab',this)">✉️</button>
 </div>
 
 <div id="publicTab">
-<div class="notice">💜 Publiskās sarunu istabas ir bez maksas. Lai pievienotos, nepieciešama reģistrācija.</div>
-
-<div class="room-card"><h3>🌍 Vispārējā saruna</h3><p>Brīvas sarunas un jaunas iepazīšanās.</p><button onclick="registrationNotice()">Pievienoties</button></div>
-<div class="room-card"><h3>🌈 LGBTQ+ kopiena</h3><p>Droša un iekļaujoša kopiena ikvienam.</p><button onclick="registrationNotice()">Pievienoties</button></div>
-<div class="room-card"><h3>🇱🇻 Latviešu čats</h3><p>Sarunas latviešu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
-<div class="room-card"><h3>🇩🇪 Vācu čats</h3><p>Sarunas vācu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
-<div class="room-card"><h3>🇷🇺 Krievu čats</h3><p>Sarunas krievu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
-<div class="room-card"><h3>🌍 Angļu čats</h3><p>Sarunas angļu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
-<div class="room-card"><h3>🇱🇹 Lietuviešu čats</h3><p>Sarunas lietuviešu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
-<div class="room-card"><h3>🇪🇪 Igauņu čats</h3><p>Sarunas igauņu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
-<div class="room-card"><h3>🇵🇱 Poļu čats</h3><p>Sarunas poļu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
-
-<div class="room-card">
-<h3>🔞 Intīmā istaba — Premium</h3>
-<p>Maksas Premium istaba. Nepieciešama neatkarīga 18+ vecuma pārbaude.</p>
-<button onclick="premiumNotice()">Premium piekļuve</button>
-</div>
+<div class="notice" id="publicNotice"></div>
+<div id="publicRooms"></div>
 </div>
 
 <div id="anonymousTab" class="hidden">
-<div class="notice">🌍 Anonīmais čats ir bez maksas un bez reģistrācijas. Izvēlies pagaidu segvārdu un istabu.</div>
-<label for="nickname">Tavs pagaidu segvārds:</label>
-<input id="nickname" maxlength="24" placeholder="Ievadi segvārdu">
-
-<div id="anonymousRooms">
-<div class="room-card"><h3>🌍 Vispārējā saruna</h3><button onclick="startAnonymous('Vispārējā saruna')">Ienākt</button></div>
-<div class="room-card"><h3>🌈 LGBTQ+ kopiena</h3><button onclick="startAnonymous('LGBTQ+ kopiena')">Ienākt</button></div>
-<div class="room-card"><h3>🇱🇻 Latviešu čats</h3><button onclick="startAnonymous('Latviešu čats')">Ienākt</button></div>
-<div class="room-card"><h3>🇩🇪 Vācu čats</h3><button onclick="startAnonymous('Vācu čats')">Ienākt</button></div>
-<div class="room-card"><h3>🇷🇺 Krievu čats</h3><button onclick="startAnonymous('Krievu čats')">Ienākt</button></div>
-<div class="room-card"><h3>🌍 Angļu čats</h3><button onclick="startAnonymous('Angļu čats')">Ienākt</button></div>
-<div class="room-card"><h3>🇱🇹 Lietuviešu čats</h3><button onclick="startAnonymous('Lietuviešu čats')">Ienākt</button></div>
-<div class="room-card"><h3>🇪🇪 Igauņu čats</h3><button onclick="startAnonymous('Igauņu čats')">Ienākt</button></div>
-<div class="room-card"><h3>🇵🇱 Poļu čats</h3><button onclick="startAnonymous('Poļu čats')">Ienākt</button></div>
-<div class="room-card">
-<h3>🔞 Intīmā istaba — Premium</h3>
-<p>Maksas piekļuve un neatkarīga 18+ vecuma pārbaude.</p>
-<button onclick="premiumNotice()">Premium piekļuve</button>
-</div>
-</div>
+<div class="notice" id="anonymousNotice"></div>
+<label id="nicknameLabel" for="nickname"></label>
+<input id="nickname" maxlength="24">
+<div id="anonymousRooms"></div>
 
 <div id="chatArea">
 <h3 id="roomTitle"></h3>
-<div class="notice">Tu piedalies anonīmā sarunā ar pagaidu segvārdu.</div>
+<div class="notice" id="chatNotice"></div>
 <div id="chatMessages"></div>
 <div class="chat-controls">
-<input id="chatInput" placeholder="Raksti ziņu...">
-<button class="action-button" onclick="sendChat()">Sūtīt</button>
+<input id="chatInput">
+<button class="action-button" id="sendButton" onclick="sendChat()"></button>
 </div>
-<button class="action-button" onclick="leaveChat()">Iziet no istabas</button>
+<button class="action-button" id="leaveButton" onclick="leaveChat()"></button>
 </div>
 </div>
 
 <div id="privateTab" class="hidden">
-<div class="notice">✉️ Privātās ziņas ir paredzētas reģistrētiem lietotājiem.</div>
-<button class="action-button" onclick="registrationNotice()">Pieslēgties / Reģistrēties</button>
+<div class="notice" id="privateNotice"></div>
+<button class="action-button" id="loginButton" onclick="registrationNotice()"></button>
+</div>
+</div>
 </div>
 
-</div>
-</div>
-
-<!-- PĀRĒJĀS SADAĻAS -->
 <div class="section-window" id="compatibilityWindow">
 <div class="section-box">
 <button class="section-close" onclick="closeAllSections()">✕</button>
-<h2>💞 Saderība</h2>
-<p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
+<h2 id="compatibilityTitle"></h2>
+<p id="compatibilityText"></p>
 </div>
 </div>
 
 <div class="section-window" id="sparkWindow">
 <div class="section-box">
 <button class="section-close" onclick="closeAllSections()">✕</button>
-<h2>✨ Dzirksts</h2>
-<p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
+<h2 id="sparkTitle"></h2>
+<p id="sparkText"></p>
 </div>
 </div>
 
 <div class="section-window" id="supportWindow">
 <div class="section-box">
 <button class="section-close" onclick="closeAllSections()">✕</button>
-<h2>🤝 Tu neesi viens</h2>
-<p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
+<h2 id="supportTitle"></h2>
+<p id="supportText"></p>
 </div>
 </div>
 
 <div class="section-window" id="adsWindow">
 <div class="section-box">
 <button class="section-close" onclick="closeAllSections()">✕</button>
-<h2>📢 Sludinājumi</h2>
-<p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
+<h2 id="adsTitle"></h2>
+<p id="adsText"></p>
 </div>
 </div>
 
@@ -236,175 +202,457 @@ alt="Love Together — oriģinālais dizains">
 </div>
 
 <script>
+const languages = {
+lv:{
+menu:"Izvēlne",language:"Valoda",vip:"VIP / Premium",gifts:"Dāvanas",
+notifications:"Paziņojumi",messages:"Ziņas",profile:"Profils",profiles:"Ieteiktie profili",
+menuText:"Izvēlies sadaļu",languageText:"Izvēlies vietnes valodu:",
+profileText:"Profila reģistrāciju un rediģēšanu pieslēgsim nākamajā solī.",
+messagesText:"Privātajām ziņām nepieciešams reģistrēts profils.",
+notificationsText:"Te parādīsies tavi paziņojumi.",
+giftsText:"Dāvanu nosūtīšanas funkciju pieslēgsim nākamajā solī.",
+vipText:"VIP / Premium piedāvās papildu iespējas visās vietnes sadaļās.",
+profilesText:"Šeit būs ieteiktie profili.",
+rooms:"Istabas",roomsIntro:"Izvēlies, kā vēlies sarunāties!",
+publicTab:"💬 Parastās istabas",anonymousTab:"🌍 Anonīmais čats",privateTab:"✉️ Privātās ziņas",
+publicNotice:"Publiskās sarunu istabas ir bez maksas. Lai pievienotos, nepieciešama reģistrācija.",
+anonymousNotice:"Anonīmais čats ir bez maksas un bez reģistrācijas. Izvēlies pagaidu segvārdu un istabu.",
+nickname:"Tavs pagaidu segvārds:",nicknamePlaceholder:"Ievadi segvārdu",
+privateNotice:"Privātās ziņas ir paredzētas reģistrētiem lietotājiem.",
+login:"Pieslēgties / Reģistrēties",join:"Pievienoties",enter:"Ienākt",
+general:"Vispārējā saruna",generalDesc:"Brīvas sarunas un jaunas iepazīšanās.",
+lgbt:"LGBTQ+ kopiena",lgbtDesc:"Droša un iekļaujoša kopiena ikvienam.",
+latvian:"Latviešu čats",latvianDesc:"Sarunas latviešu valodā.",
+german:"Vācu čats",germanDesc:"Sarunas vācu valodā.",
+russian:"Krievu čats",russianDesc:"Sarunas krievu valodā.",
+english:"Angļu čats",englishDesc:"Sarunas angļu valodā.",
+lithuanian:"Lietuviešu čats",lithuanianDesc:"Sarunas lietuviešu valodā.",
+estonian:"Igauņu čats",estonianDesc:"Sarunas igauņu valodā.",
+polish:"Poļu čats",polishDesc:"Sarunas poļu valodā.",
+intimate:"Intīmā istaba — Premium",intimateDesc:"Maksas Premium istaba. Nepieciešama neatkarīga 18+ vecuma pārbaude.",
+premiumAccess:"Premium piekļuve",chatNotice:"Tu piedalies anonīmā sarunā ar pagaidu segvārdu.",
+chatWelcome:"Laipni lūgts, {name}! Sāc sarunu.",chatPlaceholder:"Raksti ziņu...",
+send:"Sūtīt",leave:"Iziet no istabas",compatibility:"Saderība",spark:"Dzirksts",
+support:"Tu neesi viens",ads:"Sludinājumi",sectionText:"Šīs sadaļas saturu izveidosim nākamajā izstrādes solī.",
+registrationAlert:"Lai pievienotos publiskajai istabai vai izmantotu privātās ziņas, nepieciešama reģistrācija. Reģistrāciju pieslēgsim nākamajā izstrādes solī.",
+premiumAlert:"Intīmā istaba ir maksas Premium funkcija. Pirms piekļuves būs nepieciešama neatkarīga 18+ vecuma pārbaude.",
+nicknameAlert:"Vispirms ievadi savu pagaidu segvārdu."
+},
+ru:{
+menu:"Меню",language:"Язык",vip:"VIP / Premium",gifts:"Подарки",
+notifications:"Уведомления",messages:"Сообщения",profile:"Профиль",profiles:"Рекомендуемые профили",
+menuText:"Выбери раздел",languageText:"Выбери язык сайта:",
+profileText:"Регистрация и редактирование профиля будут добавлены позже.",
+messagesText:"Для личных сообщений нужен зарегистрированный профиль.",
+notificationsText:"Здесь будут отображаться уведомления.",
+giftsText:"Отправка подарков будет подключена позже.",
+vipText:"VIP / Premium откроет дополнительные возможности во всех разделах.",
+profilesText:"Здесь будут рекомендуемые профили.",
+rooms:"Комнаты",roomsIntro:"Выбери, как хочешь общаться!",
+publicTab:"💬 Обычные комнаты",anonymousTab:"🌍 Анонимный чат",privateTab:"✉️ Личные сообщения",
+publicNotice:"Публичные комнаты бесплатны. Для участия необходима регистрация.",
+anonymousNotice:"Анонимный чат бесплатный и не требует регистрации. Выбери временный псевдоним и комнату.",
+nickname:"Твой временный псевдоним:",nicknamePlaceholder:"Введи псевдоним",
+privateNotice:"Личные сообщения доступны зарегистрированным пользователям.",
+login:"Войти / Зарегистрироваться",join:"Присоединиться",enter:"Войти",
+general:"Общий разговор",generalDesc:"Свободное общение и новые знакомства.",
+lgbt:"LGBTQ+ сообщество",lgbtDesc:"Безопасное и открытое сообщество для всех.",
+latvian:"Латышский чат",latvianDesc:"Общение на латышском языке.",
+german:"Немецкий чат",germanDesc:"Общение на немецком языке.",
+russian:"Русский чат",russianDesc:"Общение на русском языке.",
+english:"Английский чат",englishDesc:"Общение на английском языке.",
+lithuanian:"Литовский чат",lithuanianDesc:"Общение на литовском языке.",
+estonian:"Эстонский чат",estonianDesc:"Общение на эстонском языке.",
+polish:"Польский чат",polishDesc:"Общение на польском языке.",
+intimate:"Интимная комната — Premium",intimateDesc:"Платная комната Premium. Требуется независимая проверка возраста 18+.",
+premiumAccess:"Доступ Premium",chatNotice:"Ты участвуешь в анонимном чате под временным псевдонимом.",
+chatWelcome:"Добро пожаловать, {name}! Начинай общение.",chatPlaceholder:"Напиши сообщение...",
+send:"Отправить",leave:"Выйти из комнаты",compatibility:"Совместимость",spark:"Искра",
+support:"Ты не один",ads:"Объявления",sectionText:"Содержание этого раздела добавим на следующем этапе разработки.",
+registrationAlert:"Для участия в публичных комнатах и личных сообщениях необходима регистрация.",
+premiumAlert:"Интимная комната — платная функция Premium. Перед доступом потребуется независимая проверка возраста 18+.",
+nicknameAlert:"Сначала введи временный псевдоним."
+},
+de:{
+menu:"Menü",language:"Sprache",vip:"VIP / Premium",gifts:"Geschenke",
+notifications:"Benachrichtigungen",messages:"Nachrichten",profile:"Profil",profiles:"Empfohlene Profile",
+menuText:"Bereich auswählen",languageText:"Wähle die Sprache der Website:",
+profileText:"Profilregistrierung und Bearbeitung folgen später.",
+messagesText:"Für private Nachrichten ist ein registriertes Profil erforderlich.",
+notificationsText:"Hier erscheinen deine Benachrichtigungen.",
+giftsText:"Die Geschenkfunktion wird später verbunden.",
+vipText:"VIP / Premium bietet zusätzliche Funktionen in allen Bereichen.",
+profilesText:"Hier erscheinen empfohlene Profile.",
+rooms:"Räume",roomsIntro:"Wähle, wie du chatten möchtest!",
+publicTab:"💬 Öffentliche Räume",anonymousTab:"🌍 Anonymer Chat",privateTab:"✉️ Private Nachrichten",
+publicNotice:"Öffentliche Chaträume sind kostenlos. Zur Teilnahme ist eine Registrierung erforderlich.",
+anonymousNotice:"Der anonyme Chat ist kostenlos und ohne Registrierung. Wähle einen temporären Spitznamen und einen Raum.",
+nickname:"Dein temporärer Spitzname:",nicknamePlaceholder:"Spitznamen eingeben",
+privateNotice:"Private Nachrichten sind registrierten Benutzern vorbehalten.",
+login:"Anmelden / Registrieren",join:"Beitreten",enter:"Eintreten",
+general:"Allgemeiner Chat",generalDesc:"Freie Gespräche und neue Bekanntschaften.",
+lgbt:"LGBTQ+ Gemeinschaft",lgbtDesc:"Eine sichere und inklusive Gemeinschaft für alle.",
+latvian:"Lettischer Chat",latvianDesc:"Gespräche auf Lettisch.",
+german:"Deutscher Chat",germanDesc:"Gespräche auf Deutsch.",
+russian:"Russischer Chat",russianDesc:"Gespräche auf Russisch.",
+english:"Englischer Chat",englishDesc:"Gespräche auf Englisch.",
+lithuanian:"Litauischer Chat",lithuanianDesc:"Gespräche auf Litauisch.",
+estonian:"Estnischer Chat",estonianDesc:"Gespräche auf Estnisch.",
+polish:"Polnischer Chat",polishDesc:"Gespräche auf Polnisch.",
+intimate:"Intimer Raum — Premium",intimateDesc:"Kostenpflichtiger Premium-Raum. Eine unabhängige Altersprüfung ab 18 Jahren ist erforderlich.",
+premiumAccess:"Premium-Zugang",chatNotice:"Du nimmst mit einem temporären Spitznamen an einem anonymen Gespräch teil.",
+chatWelcome:"Willkommen, {name}! Beginne das Gespräch.",chatPlaceholder:"Nachricht schreiben...",
+send:"Senden",leave:"Raum verlassen",compatibility:"Kompatibilität",spark:"Funke",
+support:"Du bist nicht allein",ads:"Anzeigen",sectionText:"Die Inhalte dieses Bereichs werden im nächsten Entwicklungsschritt erstellt.",
+registrationAlert:"Für öffentliche Chaträume und private Nachrichten ist eine Registrierung erforderlich.",
+premiumAlert:"Der intime Raum ist eine kostenpflichtige Premium-Funktion. Vor dem Zugang ist eine unabhängige Altersprüfung ab 18 Jahren erforderlich.",
+nicknameAlert:"Gib zuerst deinen temporären Spitznamen ein."
+},
+en:{
+menu:"Menu",language:"Language",vip:"VIP / Premium",gifts:"Gifts",
+notifications:"Notifications",messages:"Messages",profile:"Profile",profiles:"Suggested profiles",
+menuText:"Choose a section",languageText:"Choose the website language:",
+profileText:"Profile registration and editing will be added later.",
+messagesText:"A registered profile is required for private messages.",
+notificationsText:"Your notifications will appear here.",
+giftsText:"The gift feature will be connected later.",
+vipText:"VIP / Premium will offer extra features across all sections.",
+profilesText:"Suggested profiles will appear here.",
+rooms:"Rooms",roomsIntro:"Choose how you want to chat!",
+publicTab:"💬 Public rooms",anonymousTab:"🌍 Anonymous chat",privateTab:"✉️ Private messages",
+publicNotice:"Public chat rooms are free. Registration is required to join.",
+anonymousNotice:"Anonymous chat is free and requires no registration. Choose a temporary nickname and a room.",
+nickname:"Your temporary nickname:",nicknamePlaceholder:"Enter nickname",
+privateNotice:"Private messages are for registered users.",
+login:"Log in / Register",join:"Join",enter:"Enter",
+general:"General conversation",generalDesc:"Open conversations and new connections.",
+lgbt:"LGBTQ+ community",lgbtDesc:"A safe and inclusive community for everyone.",
+latvian:"Latvian chat",latvianDesc:"Conversations in Latvian.",
+german:"German chat",germanDesc:"Conversations in German.",
+russian:"Russian chat",russianDesc:"Conversations in Russian.",
+english:"English chat",englishDesc:"Conversations in English.",
+lithuanian:"Lithuanian chat",lithuanianDesc:"Conversations in Lithuanian.",
+estonian:"Estonian chat",estonianDesc:"Conversations in Estonian.",
+polish:"Polish chat",polishDesc:"Conversations in Polish.",
+intimate:"Intimate room — Premium",intimateDesc:"Paid Premium room. Independent age verification for 18+ is required.",
+premiumAccess:"Premium access",chatNotice:"You are participating in an anonymous conversation with a temporary nickname.",
+chatWelcome:"Welcome, {name}! Start chatting.",chatPlaceholder:"Write a message...",
+send:"Send",leave:"Leave room",compatibility:"Compatibility",spark:"Spark",
+support:"You are not alone",ads:"Listings",sectionText:"Content for this section will be created in the next development step.",
+registrationAlert:"Registration is required to join public rooms or use private messages.",
+premiumAlert:"The intimate room is a paid Premium feature. Independent 18+ age verification will be required before access.",
+nicknameAlert:"Enter your temporary nickname first."
+},
+lt:{
+menu:"Meniu",language:"Kalba",vip:"VIP / Premium",gifts:"Dovanos",
+notifications:"Pranešimai",messages:"Žinutės",profile:"Profilis",profiles:"Rekomenduojami profiliai",
+menuText:"Pasirinkite skiltį",languageText:"Pasirinkite svetainės kalbą:",
+profileText:"Profilio registraciją ir redagavimą pridėsime vėliau.",
+messagesText:"Asmeninėms žinutėms reikia registruoto profilio.",
+notificationsText:"Čia bus rodomi pranešimai.",
+giftsText:"Dovanų funkciją prijungsime vėliau.",
+vipText:"VIP / Premium suteiks papildomų galimybių visose skiltyse.",
+profilesText:"Čia bus rekomenduojami profiliai.",
+rooms:"Kambariai",roomsIntro:"Pasirinkite, kaip norite bendrauti!",
+publicTab:"💬 Vieši kambariai",anonymousTab:"🌍 Anoniminis pokalbis",privateTab:"✉️ Privačios žinutės",
+publicNotice:"Vieši pokalbių kambariai yra nemokami. Norint prisijungti būtina registracija.",
+anonymousNotice:"Anoniminis pokalbis nemokamas ir be registracijos. Pasirinkite laikiną slapyvardį ir kambarį.",
+nickname:"Jūsų laikinas slapyvardis:",nicknamePlaceholder:"Įveskite slapyvardį",
+privateNotice:"Privačios žinutės skirtos registruotiems vartotojams.",
+login:"Prisijungti / Registruotis",join:"Prisijungti",enter:"Įeiti",
+general:"Bendras pokalbis",generalDesc:"Laisvi pokalbiai ir naujos pažintys.",
+lgbt:"LGBTQ+ bendruomenė",lgbtDesc:"Saugi ir įtrauki bendruomenė visiems.",
+latvian:"Latvių pokalbis",latvianDesc:"Pokalbiai latvių kalba.",
+german:"Vokiečių pokalbis",germanDesc:"Pokalbiai vokiečių kalba.",
+russian:"Rusų pokalbis",russianDesc:"Pokalbiai rusų kalba.",
+english:"Anglų pokalbis",englishDesc:"Pokalbiai anglų kalba.",
+lithuanian:"Lietuvių pokalbis",lithuanianDesc:"Pokalbiai lietuvių kalba.",
+estonian:"Estų pokalbis",estonianDesc:"Pokalbiai estų kalba.",
+polish:"Lenkų pokalbis",polishDesc:"Pokalbiai lenkų kalba.",
+intimate:"Intymus kambarys — Premium",intimateDesc:"Mokamas Premium kambarys. Reikalingas nepriklausomas 18+ amžiaus patvirtinimas.",
+premiumAccess:"Premium prieiga",chatNotice:"Dalyvaujate anoniminiame pokalbyje su laikinu slapyvardžiu.",
+chatWelcome:"Sveiki, {name}! Pradėkite pokalbį.",chatPlaceholder:"Rašykite žinutę...",
+send:"Siųsti",leave:"Išeiti iš kambario",compatibility:"Suderinamumas",spark:"Kibirkštis",
+support:"Tu nesi vienas",ads:"Skelbimai",sectionText:"Šios skilties turinį sukursime kitame kūrimo etape.",
+registrationAlert:"Norint prisijungti prie viešų kambarių ar naudotis privačiomis žinutėmis būtina registracija.",
+premiumAlert:"Intymus kambarys yra mokama Premium funkcija. Prieš prieigą reikės nepriklausomo 18+ amžiaus patvirtinimo.",
+nicknameAlert:"Pirmiausia įveskite laikiną slapyvardį."
+},
+et:{
+menu:"Menüü",language:"Keel",vip:"VIP / Premium",gifts:"Kingitused",
+notifications:"Teavitused",messages:"Sõnumid",profile:"Profiil",profiles:"Soovitatud profiilid",
+menuText:"Vali jaotis",languageText:"Vali veebisaidi keel:",
+profileText:"Profiili registreerimine ja muutmine lisatakse hiljem.",
+messagesText:"Privaatsõnumite jaoks on vaja registreeritud profiili.",
+notificationsText:"Siin kuvatakse teavitused.",
+giftsText:"Kingituste funktsioon lisatakse hiljem.",
+vipText:"VIP / Premium pakub lisavõimalusi kõigis jaotistes.",
+profilesText:"Siin kuvatakse soovitatud profiilid.",
+rooms:"Vestlusruumid",roomsIntro:"Vali, kuidas soovid vestelda!",
+publicTab:"💬 Avalikud ruumid",anonymousTab:"🌍 Anonüümne vestlus",privateTab:"✉️ Privaatsõnumid",
+publicNotice:"Avalikud vestlusruumid on tasuta. Liitumiseks on vaja registreeruda.",
+anonymousNotice:"Anonüümne vestlus on tasuta ega vaja registreerimist. Vali ajutine hüüdnimi ja ruum.",
+nickname:"Sinu ajutine hüüdnimi:",nicknamePlaceholder:"Sisesta hüüdnimi",
+privateNotice:"Privaatsõnumid on mõeldud registreeritud kasutajatele.",
+login:"Logi sisse / Registreeru",join:"Liitu",enter:"Sisene",
+general:"Üldine vestlus",generalDesc:"Vabad vestlused ja uued tutvused.",
+lgbt:"LGBTQ+ kogukond",lgbtDesc:"Turvaline ja kaasav kogukond kõigile.",
+latvian:"Läti vestlus",latvianDesc:"Vestlused läti keeles.",
+german:"Saksa vestlus",germanDesc:"Vestlused saksa keeles.",
+russian:"Vene vestlus",russianDesc:"Vestlused vene keeles.",
+english:"Inglise vestlus",englishDesc:"Vestlused inglise keeles.",
+lithuanian:"Leedu vestlus",lithuanianDesc:"Vestlused leedu keeles.",
+estonian:"Eesti vestlus",estonianDesc:"Vestlused eesti keeles.",
+polish:"Poola vestlus",polishDesc:"Vestlused poola keeles.",
+intimate:"Intiimne ruum — Premium",intimateDesc:"Tasuline Premium-ruum. Vajalik on sõltumatu 18+ vanusekontroll.",
+premiumAccess:"Premium-ligipääs",chatNotice:"Osaled anonüümses vestluses ajutise hüüdnimega.",
+chatWelcome:"Tere tulemast, {name}! Alusta vestlust.",chatPlaceholder:"Kirjuta sõnum...",
+send:"Saada",leave:"Lahku ruumist",compatibility:"Sobivus",spark:"Säde",
+support:"Sa ei ole üksi",ads:"Kuulutused",sectionText:"Selle jaotise sisu loome järgmises arendusetapis.",
+registrationAlert:"Avalike ruumide ja privaatsõnumite kasutamiseks on vaja registreeruda.",
+premiumAlert:"Intiimne ruum on tasuline Premium-funktsioon. Enne ligipääsu on vaja sõltumatut 18+ vanusekontrolli.",
+nicknameAlert:"Sisesta kõigepealt ajutine hüüdnimi."
+},
+pl:{
+menu:"Menu",language:"Język",vip:"VIP / Premium",gifts:"Prezenty",
+notifications:"Powiadomienia",messages:"Wiadomości",profile:"Profil",profiles:"Polecane profile",
+menuText:"Wybierz sekcję",languageText:"Wybierz język strony:",
+profileText:"Rejestrację i edycję profilu dodamy później.",
+messagesText:"Do prywatnych wiadomości wymagany jest zarejestrowany profil.",
+notificationsText:"Tutaj pojawią się powiadomienia.",
+giftsText:"Funkcję prezentów podłączymy później.",
+vipText:"VIP / Premium zapewni dodatkowe możliwości we wszystkich sekcjach.",
+profilesText:"Tutaj pojawią się polecane profile.",
+rooms:"Pokoje",roomsIntro:"Wybierz, jak chcesz rozmawiać!",
+publicTab:"💬 Pokoje publiczne",anonymousTab:"🌍 Czat anonimowy",privateTab:"✉️ Wiadomości prywatne",
+publicNotice:"Publiczne pokoje rozmów są bezpłatne. Dołączenie wymaga rejestracji.",
+anonymousNotice:"Czat anonimowy jest bezpłatny i nie wymaga rejestracji. Wybierz tymczasowy pseudonim i pokój.",
+nickname:"Twój tymczasowy pseudonim:",nicknamePlaceholder:"Wpisz pseudonim",
+privateNotice:"Wiadomości prywatne są przeznaczone dla zarejestrowanych użytkowników.",
+login:"Zaloguj się / Zarejestruj",join:"Dołącz",enter:"Wejdź",
+general:"Rozmowa ogólna",generalDesc:"Swobodne rozmowy i nowe znajomości.",
+lgbt:"Społeczność LGBTQ+",lgbtDesc:"Bezpieczna i otwarta społeczność dla wszystkich.",
+latvian:"Czat łotewski",latvianDesc:"Rozmowy w języku łotewskim.",
+german:"Czat niemiecki",germanDesc:"Rozmowy w języku niemieckim.",
+russian:"Czat rosyjski",russianDesc:"Rozmowy w języku rosyjskim.",
+english:"Czat angielski",englishDesc:"Rozmowy w języku angielskim.",
+lithuanian:"Czat litewski",lithuanianDesc:"Rozmowy w języku litewskim.",
+estonian:"Czat estoński",estonianDesc:"Rozmowy w języku estońskim.",
+polish:"Czat polski",polishDesc:"Rozmowy w języku polskim.",
+intimate:"Pokój intymny — Premium",intimateDesc:"Płatny pokój Premium. Wymagana jest niezależna weryfikacja wieku 18+.",
+premiumAccess:"Dostęp Premium",chatNotice:"Uczestniczysz w anonimowej rozmowie pod tymczasowym pseudonimem.",
+chatWelcome:"Witamy, {name}! Rozpocznij rozmowę.",chatPlaceholder:"Napisz wiadomość...",
+send:"Wyślij",leave:"Opuść pokój",compatibility:"Dopasowanie",spark:"Iskra",
+support:"Nie jesteś sam",ads:"Ogłoszenia",sectionText:"Zawartość tej sekcji przygotujemy w kolejnym etapie rozwoju.",
+registrationAlert:"Dołączenie do publicznych pokoi i korzystanie z prywatnych wiadomości wymaga rejestracji.",
+premiumAlert:"Pokój intymny jest płatną funkcją Premium. Przed dostępem wymagana będzie niezależna weryfikacja wieku 18+.",
+nicknameAlert:"Najpierw wpisz tymczasowy pseudonim."
+}
+};
+
+const languageNames={
+lv:"🇱🇻 Latviešu",ru:"🇷🇺 Русский",de:"🇩🇪 Deutsch",
+en:"🇬🇧 English",lt:"🇱🇹 Lietuvių",et:"🇪🇪 Eesti",pl:"🇵🇱 Polski"
+};
+
+const roomKeys=[
+["🌍","general","generalDesc"],
+["🌈","lgbt","lgbtDesc"],
+["🇱🇻","latvian","latvianDesc"],
+["🇩🇪","german","germanDesc"],
+["🇷🇺","russian","russianDesc"],
+["🌍","english","englishDesc"],
+["🇱🇹","lithuanian","lithuanianDesc"],
+["🇪🇪","estonian","estonianDesc"],
+["🇵🇱","polish","polishDesc"]
+];
+
+let siteLanguage=localStorage.getItem("loveTogetherLanguage")||"lv";
+if(!languages[siteLanguage])siteLanguage="lv";
+
+function T(){return languages[siteLanguage]}
+
 function closeAllSections(){
-document.querySelectorAll('.room-window,.section-window').forEach(function(panel){
-panel.style.display='none';
-});
+document.querySelectorAll(".room-window,.section-window").forEach(p=>p.style.display="none");
 }
 
 function openRooms(){
 closeAllSections();
-document.getElementById('roomWindow').style.display='block';
+renderRooms();
+document.getElementById("roomWindow").style.display="block";
 }
 
 function openSection(id){
 closeAllSections();
-document.getElementById(id).style.display='block';
+const t=T();
+const map={
+compatibilityWindow:["compatibilityTitle","compatibilityText","compatibility"],
+sparkWindow:["sparkTitle","sparkText","spark"],
+supportWindow:["supportTitle","supportText","support"],
+adsWindow:["adsTitle","adsText","ads"]
+};
+const item=map[id];
+if(item){
+document.getElementById(item[0]).textContent=t[item[2]];
+document.getElementById(item[1]).textContent=t.sectionText;
+}
+document.getElementById(id).style.display="block";
+}
+
+function renderRooms(){
+const t=T();
+document.getElementById("roomsTitle").textContent="❤️ "+t.rooms;
+document.getElementById("roomsIntro").textContent=t.roomsIntro;
+document.getElementById("tabPublic").textContent=t.publicTab;
+document.getElementById("tabAnonymous").textContent=t.anonymousTab;
+document.getElementById("tabPrivate").textContent=t.privateTab;
+document.getElementById("publicNotice").textContent="💜 "+t.publicNotice;
+document.getElementById("anonymousNotice").textContent="🌍 "+t.anonymousNotice;
+document.getElementById("nicknameLabel").textContent=t.nickname;
+document.getElementById("nickname").placeholder=t.nicknamePlaceholder;
+document.getElementById("privateNotice").textContent="✉️ "+t.privateNotice;
+document.getElementById("loginButton").textContent=t.login;
+document.getElementById("chatNotice").textContent=t.chatNotice;
+document.getElementById("chatInput").placeholder=t.chatPlaceholder;
+document.getElementById("sendButton").textContent=t.send;
+document.getElementById("leaveButton").textContent=t.leave;
+renderRoomCards();
+}
+
+function renderRoomCards(){
+const t=T();
+const publicHTML=roomKeys.map(([emoji,name,desc])=>
+`<div class="room-card"><h3>${emoji} ${t[name]}</h3><p>${t[desc]}</p><button onclick="registrationNotice()">${t.join}</button></div>`
+).join("")+
+`<div class="room-card"><h3>🔞 ${t.intimate}</h3><p>${t.intimateDesc}</p><button onclick="premiumNotice()">${t.premiumAccess}</button></div>`;
+document.getElementById("publicRooms").innerHTML=publicHTML;
+
+const anonymousHTML=roomKeys.map(([emoji,name])=>
+`<div class="room-card"><h3>${emoji} ${t[name]}</h3><button onclick="startAnonymous('${name}')">${t.enter}</button></div>`
+).join("")+
+`<div class="room-card"><h3>🔞 ${t.intimate}</h3><p>${t.intimateDesc}</p><button onclick="premiumNotice()">${t.premiumAccess}</button></div>`;
+document.getElementById("anonymousRooms").innerHTML=anonymousHTML;
 }
 
 function showRoomTab(tabId,button){
-['publicTab','anonymousTab','privateTab'].forEach(function(id){
-document.getElementById(id).classList.add('hidden');
-});
-document.getElementById(tabId).classList.remove('hidden');
-document.querySelectorAll('.room-tabs button').forEach(function(btn){
-btn.classList.remove('active');
-});
-button.classList.add('active');
-document.getElementById('chatArea').style.display='none';
+["publicTab","anonymousTab","privateTab"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+document.getElementById(tabId).classList.remove("hidden");
+document.querySelectorAll(".room-tabs button").forEach(btn=>btn.classList.remove("active"));
+button.classList.add("active");
+document.getElementById("chatArea").style.display="none";
 }
 
-function registrationNotice(){
-alert('Lai pievienotos publiskajai istabai vai izmantotu privātās ziņas, nepieciešama reģistrācija. Reģistrāciju pieslēgsim nākamajā izstrādes solī.');
-}
-
-function premiumNotice(){
-alert('Intīmā istaba ir maksas Premium funkcija. Pirms piekļuves būs nepieciešama neatkarīga 18+ vecuma pārbaude. Maksājumus un pārbaudi pieslēgsim atsevišķi.');
-}
+function registrationNotice(){alert(T().registrationAlert)}
+function premiumNotice(){alert(T().premiumAlert)}
 
 function startAnonymous(name){
-const nickname=document.getElementById('nickname').value.trim();
-if(!nickname){
-alert('Vispirms ievadi savu pagaidu segvārdu.');
-return;
-}
-document.getElementById('chatArea').style.display='block';
-document.getElementById('roomTitle').textContent='❤️ '+name;
-document.getElementById('chatMessages').innerHTML='<p>Laipni lūgts, '+escapeText(nickname)+'! Sāc sarunu.</p>';
-}
-
-function escapeText(value){
-const div=document.createElement('div');
-div.textContent=value;
-return div.innerHTML;
+const nickname=document.getElementById("nickname").value.trim();
+if(!nickname){alert(T().nicknameAlert);return}
+document.getElementById("chatArea").style.display="block";
+document.getElementById("roomTitle").textContent="❤️ "+T()[name];
+document.getElementById("chatMessages").textContent="";
+const welcome=document.createElement("p");
+welcome.textContent=T().chatWelcome.replace("{name}",nickname);
+document.getElementById("chatMessages").appendChild(welcome);
 }
 
 function sendChat(){
-const input=document.getElementById('chatInput');
-const nickname=document.getElementById('nickname').value.trim();
+const input=document.getElementById("chatInput");
+const nickname=document.getElementById("nickname").value.trim();
 if(!input.value.trim())return;
-const msg=document.createElement('p');
-msg.textContent=nickname+': '+input.value.trim();
-document.getElementById('chatMessages').appendChild(msg);
-input.value='';
+const msg=document.createElement("p");
+msg.textContent=nickname+": "+input.value.trim();
+document.getElementById("chatMessages").appendChild(msg);
+input.value="";
 }
 
 function leaveChat(){
-document.getElementById('chatArea').style.display='none';
-document.getElementById('chatMessages').innerHTML='';
-document.getElementById('chatInput').value='';
+document.getElementById("chatArea").style.display="none";
+document.getElementById("chatMessages").textContent="";
+document.getElementById("chatInput").value="";
 }
-
-const uiText={
-lv:{menu:'Izvēlne',language:'Valoda',vip:'VIP / Premium',gifts:'Dāvanas',notifications:'Paziņojumi',messages:'Ziņas',profile:'Profils',profiles:'Ieteiktie profili',menuText:'Izvēlies sadaļu',profileText:'Profila reģistrāciju un rediģēšanu pieslēgsim nākamajā solī.',messagesText:'Privātajām ziņām nepieciešams reģistrēts profils.',notificationsText:'Te parādīsies tavi paziņojumi.',giftsText:'Dāvanu nosūtīšanas funkciju pieslēgsim nākamajā solī.',vipText:'VIP / Premium piedāvās papildu iespējas visās vietnes sadaļās.',profilesText:'Šeit būs ieteiktie profili. Profilu ielādi pieslēgsim nākamajā solī.',languageText:'Izvēlies vietnes valodu:'},
-ru:{menu:'Меню',language:'Язык',vip:'VIP / Premium',gifts:'Подарки',notifications:'Уведомления',messages:'Сообщения',profile:'Профиль',profiles:'Рекомендуемые профили',menuText:'Выбери раздел',profileText:'Регистрация и редактирование профиля будут добавлены позже.',messagesText:'Для личных сообщений нужен зарегистрированный профиль.',notificationsText:'Здесь будут отображаться уведомления.',giftsText:'Отправка подарков будет подключена позже.',vipText:'VIP / Premium откроет дополнительные возможности.',profilesText:'Здесь будут рекомендуемые профили.',languageText:'Выбери язык сайта:'},
-de:{menu:'Menü',language:'Sprache',vip:'VIP / Premium',gifts:'Geschenke',notifications:'Benachrichtigungen',messages:'Nachrichten',profile:'Profil',profiles:'Empfohlene Profile',menuText:'Bereich auswählen',profileText:'Profilregistrierung und Bearbeitung folgen später.',messagesText:'Für private Nachrichten ist ein registriertes Profil erforderlich.',notificationsText:'Hier erscheinen deine Benachrichtigungen.',giftsText:'Die Geschenkfunktion wird später verbunden.',vipText:'VIP / Premium bietet zusätzliche Funktionen.',profilesText:'Hier erscheinen empfohlene Profile.',languageText:'Wähle die Sprache der Website:'},
-en:{menu:'Menu',language:'Language',vip:'VIP / Premium',gifts:'Gifts',notifications:'Notifications',messages:'Messages',profile:'Profile',profiles:'Suggested profiles',menuText:'Choose a section',profileText:'Profile registration and editing will be added later.',messagesText:'A registered profile is required for private messages.',notificationsText:'Your notifications will appear here.',giftsText:'The gift feature will be connected later.',vipText:'VIP / Premium will offer extra features.',profilesText:'Suggested profiles will appear here.',languageText:'Choose the website language:'},
-lt:{menu:'Meniu',language:'Kalba',vip:'VIP / Premium',gifts:'Dovanos',notifications:'Pranešimai',messages:'Žinutės',profile:'Profilis',profiles:'Rekomenduojami profiliai',menuText:'Pasirinkite skiltį',profileText:'Profilio registraciją ir redagavimą pridėsime vėliau.',messagesText:'Asmeninėms žinutėms reikia registruoto profilio.',notificationsText:'Čia bus rodomi pranešimai.',giftsText:'Dovanų funkciją prijungsime vėliau.',vipText:'VIP / Premium suteiks papildomų galimybių.',profilesText:'Čia bus rekomenduojami profiliai.',languageText:'Pasirinkite svetainės kalbą:'},
-et:{menu:'Menüü',language:'Keel',vip:'VIP / Premium',gifts:'Kingitused',notifications:'Teavitused',messages:'Sõnumid',profile:'Profiil',profiles:'Soovitatud profiilid',menuText:'Vali jaotis',profileText:'Profiili registreerimine lisatakse hiljem.',messagesText:'Privaatsõnumite jaoks on vaja registreeritud profiili.',notificationsText:'Siin kuvatakse teavitused.',giftsText:'Kingituste funktsioon lisatakse hiljem.',vipText:'VIP / Premium pakub lisavõimalusi.',profilesText:'Siin kuvatakse soovitatud profiilid.',languageText:'Vali veebisaidi keel:'},
-pl:{menu:'Menu',language:'Język',vip:'VIP / Premium',gifts:'Prezenty',notifications:'Powiadomienia',messages:'Wiadomości',profile:'Profil',profiles:'Polecane profile',menuText:'Wybierz sekcję',profileText:'Rejestrację i edycję profilu dodamy później.',messagesText:'Do prywatnych wiadomości wymagany jest zarejestrowany profil.',notificationsText:'Tutaj pojawią się powiadomienia.',giftsText:'Funkcję prezentów podłączymy później.',vipText:'VIP / Premium zapewni dodatkowe możliwości.',profilesText:'Tutaj pojawią się polecane profile.',languageText:'Wybierz język strony:'}
-};
-
-let siteLanguage='lv';
-
-const langNames={
-lv:'🇱🇻 Latviešu',
-ru:'🇷🇺 Русский',
-de:'🇩🇪 Deutsch',
-en:'🇬🇧 English',
-lt:'🇱🇹 Lietuvių',
-et:'🇪🇪 Eesti',
-pl:'🇵🇱 Polski'
-};
 
 function openPanel(type){
 closeAllSections();
-const t=uiText[siteLanguage];
-let title='',html='';
-
-if(type==='language'){
+const t=T();
+let title="",html="";
+if(type==="language"){
 title=t.language;
-html='<p>'+t.languageText+'</p><div class="language-options">'+
-Object.keys(langNames).map(k=>'<button class="'+(k===siteLanguage?'selected':'')+'" onclick="setSiteLanguage(\''+k+'\')">'+langNames[k]+'</button>').join('')+
-'</div>';
-}else if(type==='menu'){
+html=`<p>${t.languageText}</p><div class="language-options">${
+Object.keys(languageNames).map(code=>
+`<button class="${code===siteLanguage?"selected":""}" onclick="setSiteLanguage('${code}')">${languageNames[code]}</button>`
+).join("")
+}</div>`;
+}else if(type==="menu"){
 title=t.menu;
-html='<p>'+t.menuText+'</p><div class="panel-list">'+
-[['rooms','💬'],['compatibility','💞'],['spark','✨'],['support','🤝'],['ads','📢'],['profile','👤'],['messages','✉️'],['vip','👑'],['gifts','🎁']].map(([k,ic])=>
-'<button class="panel-action" onclick="menuNavigate(\''+k+'\')">'+ic+' '+(t[k]||k)+'</button>').join('')+
-'</div>';
+const items=[
+["rooms","💬"],["compatibility","💞"],["spark","✨"],
+["support","🤝"],["ads","📢"],["profile","👤"],
+["messages","✉️"],["vip","👑"],["gifts","🎁"]
+];
+html=`<p>${t.menuText}</p><div class="panel-list">${
+items.map(([key,icon])=>
+`<button class="panel-action" onclick="menuNavigate('${key}')">${icon} ${t[key]}</button>`
+).join("")
+}</div>`;
 }else{
 const data={
-vip:['vip','👑',t.vipText],
-gifts:['gifts','🎁',t.giftsText],
-notifications:['notifications','🔔',t.notificationsText],
-messages:['messages','✉️',t.messagesText],
-profile:['profile','👤',t.profileText],
-profiles:['profiles','💗',t.profilesText]
+vip:["vip","👑",t.vipText],
+gifts:["gifts","🎁",t.giftsText],
+notifications:["notifications","🔔",t.notificationsText],
+messages:["messages","✉️",t.messagesText],
+profile:["profile","👤",t.profileText],
+profiles:["profiles","💗",t.profilesText]
 };
-const d=data[type];
-title=d[1]+' '+t[d[0]];
-html='<p>'+d[2]+'</p>';
-if(type==='profile'||type==='messages'){
-html+='<div class="panel-list"><button class="panel-action" onclick="registrationNotice()">Pieslēgties / Reģistrēties</button></div>';
+const item=data[type];
+title=item[1]+" "+t[item[0]];
+html=`<p>${item[2]}</p>`;
+if(type==="profile"||type==="messages"){
+html+=`<div class="panel-list"><button class="panel-action" onclick="registrationNotice()">${t.login}</button></div>`;
 }
 }
-
-document.getElementById('panelTitle').textContent=title;
-document.getElementById('panelContent').innerHTML=html;
-document.getElementById('panelWindow').style.display='block';
+document.getElementById("panelTitle").textContent=title;
+document.getElementById("panelContent").innerHTML=html;
+document.getElementById("panelWindow").style.display="block";
 }
 
 function setSiteLanguage(code){
-if(!uiText[code]) return;
+if(!languages[code])return;
 siteLanguage=code;
-localStorage.setItem('loveTogetherLanguage',code);
+localStorage.setItem("loveTogetherLanguage",code);
 document.documentElement.lang=code;
+renderRooms();
 closeAllSections();
 }
 
-const savedLanguage=localStorage.getItem('loveTogetherLanguage');
-if(savedLanguage && uiText[savedLanguage]){
-siteLanguage=savedLanguage;
-document.documentElement.lang=savedLanguage;
-}
-
 function menuNavigate(key){
-if(key==='rooms'){openRooms();return}
+if(key==="rooms"){openRooms();return}
 const ids={
-compatibility:'compatibilityWindow',
-spark:'sparkWindow',
-support:'supportWindow',
-ads:'adsWindow'
+compatibility:"compatibilityWindow",
+spark:"sparkWindow",
+support:"supportWindow",
+ads:"adsWindow"
 };
 if(ids[key]){openSection(ids[key]);return}
 openPanel(key);
 }
 
-document.addEventListener('keydown',function(event){
-if(event.key==='Escape')closeAllSections();
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape")closeAllSections();
 });
+
+document.getElementById("chatInput").addEventListener("keydown",event=>{
+if(event.key==="Enter")sendChat();
+});
+
+renderRooms();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://nkfleswuwchywikswrek.supabase.co";
-const SUPABASE_KEY = "sb_publishable_CbjVdSoEL_WzJ1wILYuHGw_A5u-6SbI";
-
-const supabase = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+const SUPABASE_URL="https://nkfleswuwchywikswrek.supabase.co";
+const SUPABASE_KEY="sb_publishable_CbjVdSoEL_WzJ1wILYuHGw_A5u-6SbI";
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 </script>
 </body>
 </html>
