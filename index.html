@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="lv">
 <head>
@@ -367,9 +366,17 @@ document.getElementById('panelWindow').style.display='block';
 }
 
 function setSiteLanguage(code){
+if(!uiText[code]) return;
 siteLanguage=code;
+localStorage.setItem('loveTogetherLanguage',code);
 document.documentElement.lang=code;
-openPanel('language');
+closeAllSections();
+}
+
+const savedLanguage=localStorage.getItem('loveTogetherLanguage');
+if(savedLanguage && uiText[savedLanguage]){
+siteLanguage=savedLanguage;
+document.documentElement.lang=savedLanguage;
 }
 
 function menuNavigate(key){
