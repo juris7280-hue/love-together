@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="lv">
 <head>
@@ -25,6 +26,33 @@ body{margin:0;background:#160020;font-family:Arial,sans-serif}
 .ads{left:82%;top:41%;width:17%;height:38%}
 .premium{left:3%;top:82%;width:47%;height:16%}
 .gift-bottom{left:51%;top:82%;width:46%;height:16%}
+.room-window,.section-window{
+display:none;position:fixed;inset:0;z-index:1000;
+background:rgba(15,0,25,.94);color:white;
+padding:25px;overflow:auto;font-family:Arial
+}
+.room-box,.section-box{
+max-width:650px;margin:35px auto;padding:25px;
+border:2px solid #ed55bb;border-radius:22px;
+background:linear-gradient(145deg,#390044,#180020);
+}
+.room-box h2,.section-box h2{color:#ffd36b;text-align:center}
+.room-card{
+padding:15px;margin:12px 0;border:1px solid #e65bc0;
+border-radius:14px;background:#4b124e;
+}
+.room-card button,.room-close,.section-close{
+padding:10px 20px;border:0;border-radius:20px;
+background:linear-gradient(90deg,#ffbd45,#ff6d9d);
+color:#421044;font-weight:bold;cursor:pointer
+}
+.room-close,.section-close{float:right}
+#chatMessages{
+height:180px;overflow:auto;background:#210b30;
+padding:12px;border-radius:12px;margin:15px 0
+}
+#chatInput{width:72%;padding:12px;border-radius:10px}
+.section-box p{text-align:center;line-height:1.5}
 </style>
 </head>
 <body>
@@ -39,42 +67,14 @@ alt="Love Together — oriģinālais dizains">
 <button class="hotspot messages" aria-label="Ziņas"></button>
 <button class="hotspot profile" aria-label="Profils"></button>
 <button class="hotspot profiles" aria-label="Ieteiktie profili"></button>
-<button class="hotspot rooms" aria-label="Istabas"></button>
-<button class="hotspot compatibility" aria-label="Saderība"></button>
-<button class="hotspot spark" aria-label="Dzirksts"></button>
-<button class="hotspot support" aria-label="Tu neesi viens"></button>
-<button class="hotspot ads" aria-label="Sludinājumi"></button>
+<button class="hotspot rooms" aria-label="Istabas" onclick="openRooms()"></button>
+<button class="hotspot compatibility" aria-label="Saderība" onclick="openSection('compatibilityWindow')"></button>
+<button class="hotspot spark" aria-label="Dzirksts" onclick="openSection('sparkWindow')"></button>
+<button class="hotspot support" aria-label="Tu neesi viens" onclick="openSection('supportWindow')"></button>
+<button class="hotspot ads" aria-label="Sludinājumi" onclick="openSection('adsWindow')"></button>
 <button class="hotspot premium" aria-label="VIP Premium"></button>
 <button class="hotspot gift-bottom" aria-label="Dāvanas"></button>
 </div>
-<style>
-.room-window{
-display:none;position:fixed;inset:0;z-index:1000;
-background:rgba(15,0,25,.94);color:white;
-padding:25px;overflow:auto;font-family:Arial
-}
-.room-box{
-max-width:650px;margin:35px auto;padding:25px;
-border:2px solid #ed55bb;border-radius:22px;
-background:linear-gradient(145deg,#390044,#180020);
-}
-.room-box h2{color:#ffd36b;text-align:center}
-.room-card{
-padding:15px;margin:12px 0;border:1px solid #e65bc0;
-border-radius:14px;background:#4b124e;
-}
-.room-card button,.room-close{
-padding:10px 20px;border:0;border-radius:20px;
-background:linear-gradient(90deg,#ffbd45,#ff6d9d);
-color:#421044;font-weight:bold;cursor:pointer
-}
-.room-close{float:right}
-#chatMessages{
-height:180px;overflow:auto;background:#210b30;
-padding:12px;border-radius:12px;margin:15px 0
-}
-#chatInput{width:72%;padding:12px;border-radius:10px}
-</style>
 
 <div class="room-window" id="roomWindow">
 <div class="room-box">
@@ -87,13 +87,11 @@ padding:12px;border-radius:12px;margin:15px 0
 <p>Iepazīšanās un draudzīgas sarunas.</p>
 <button onclick="joinRoom('Draudzības istaba')">Pievienoties</button>
 </div>
-
 <div class="room-card">
 <h3>❤️ Mīlestības istaba</h3>
 <p>Par attiecībām un mīlestību.</p>
 <button onclick="joinRoom('Mīlestības istaba')">Pievienoties</button>
 </div>
-
 <div class="room-card">
 <h3>🌈 Brīvā istaba</h3>
 <p>Atvērta un iekļaujoša sarunu telpa.</p>
@@ -110,15 +108,62 @@ padding:12px;border-radius:12px;margin:15px 0
 </div>
 </div>
 
+<div class="section-window" id="compatibilityWindow">
+<div class="section-box">
+<button class="section-close" onclick="closeSection('compatibilityWindow')">✕</button>
+<h2>💞 Saderība</h2>
+<p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
+</div>
+</div>
+
+<div class="section-window" id="sparkWindow">
+<div class="section-box">
+<button class="section-close" onclick="closeSection('sparkWindow')">✕</button>
+<h2>✨ Dzirksts</h2>
+<p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
+</div>
+</div>
+
+<div class="section-window" id="supportWindow">
+<div class="section-box">
+<button class="section-close" onclick="closeSection('supportWindow')">✕</button>
+<h2>🤝 Tu neesi viens</h2>
+<p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
+</div>
+</div>
+
+<div class="section-window" id="adsWindow">
+<div class="section-box">
+<button class="section-close" onclick="closeSection('adsWindow')">✕</button>
+<h2>📢 Sludinājumi</h2>
+<p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
+</div>
+</div>
+
 <script>
+function closeAllSections(){
+document.querySelectorAll('.room-window,.section-window').forEach(function(panel){
+panel.style.display='none';
+});
+}
+function openRooms(){
+closeAllSections();
+document.getElementById('roomWindow').style.display='block';
+}
 function closeRooms(){
 document.getElementById('roomWindow').style.display='none';
+}
+function openSection(id){
+closeAllSections();
+document.getElementById(id).style.display='block';
+}
+function closeSection(id){
+document.getElementById(id).style.display='none';
 }
 function joinRoom(name){
 document.getElementById('chatArea').style.display='block';
 document.getElementById('roomTitle').textContent='❤️ '+name;
-document.getElementById('chatMessages').innerHTML=
-'<p>Laipni lūgts! Sāc sarunu.</p>';
+document.getElementById('chatMessages').innerHTML='<p>Laipni lūgts! Sāc sarunu.</p>';
 }
 function sendChat(){
 const input=document.getElementById('chatInput');
@@ -128,9 +173,9 @@ msg.textContent='Tu: '+input.value;
 document.getElementById('chatMessages').appendChild(msg);
 input.value='';
 }
-document.querySelector('.rooms').onclick=function(){
-document.getElementById('roomWindow').style.display='block';
-};
+document.addEventListener('keydown',function(event){
+if(event.key==='Escape')closeAllSections();
+});
 </script>
 </body>
 </html>
