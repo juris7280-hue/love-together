@@ -12,7 +12,8 @@ body{margin:0;background:#160020;font-family:Arial,sans-serif}
 .design img{display:block;width:100%;height:auto}
 .hotspot{position:absolute;border:0;background:transparent;cursor:pointer}
 .hotspot:focus-visible{outline:3px solid #ffd36b}
-.menu{left:1%;top:1%;width:13%;height:8%}
+.menu{left:1%;top:1%;width:4%;height:8%}
+.language{left:6.5%;top:1%;width:7%;height:8%}
 .vip{left:68%;top:1%;width:10%;height:8%}
 .gifts{left:79%;top:1%;width:5%;height:8%}
 .notifications{left:85%;top:1%;width:5%;height:8%}
@@ -26,7 +27,6 @@ body{margin:0;background:#160020;font-family:Arial,sans-serif}
 .ads{left:82%;top:41%;width:17%;height:38%}
 .premium{left:3%;top:82%;width:47%;height:16%}
 .gift-bottom{left:51%;top:82%;width:46%;height:16%}
-
 .room-window,.section-window{
 display:none;position:fixed;inset:0;z-index:1000;
 background:rgba(15,0,25,.96);color:white;
@@ -79,6 +79,21 @@ border:1px solid #e65bc0;margin:8px 0
 .chat-controls{display:flex;gap:8px;flex-wrap:wrap}
 .chat-controls input{flex:1;min-width:150px}
 .section-box p{text-align:center;line-height:1.5}
+.panel-list{display:grid;gap:10px;margin-top:18px}
+.panel-action{
+display:block;width:100%;padding:13px;border:0;
+border-radius:18px;background:linear-gradient(90deg,#ffbd45,#ff6d9d);
+color:#421044;font-weight:bold;cursor:pointer
+}
+.language-options{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;margin-top:18px
+}
+.language-options button{
+padding:13px;border:1px solid #e65bc0;border-radius:12px;
+background:#4b124e;color:white;font-size:16px;cursor:pointer
+}
+.language-options button.selected{border:2px solid #ffd36b;background:#74216c}
 .hidden{display:none!important}
 </style>
 </head>
@@ -88,20 +103,21 @@ border:1px solid #e65bc0;margin:8px 0
 <img src="Love%20Together_%20Iepaz%C4%AB%C5%A1an%C4%81s%20bez%20robe%C5%BE%C4%81m.png"
 alt="Love Together — oriģinālais dizains">
 
-<button class="hotspot menu" aria-label="Izvēlne"></button>
-<button class="hotspot vip" aria-label="VIP"></button>
-<button class="hotspot gifts" aria-label="Dāvanas"></button>
-<button class="hotspot notifications" aria-label="Paziņojumi"></button>
-<button class="hotspot messages" aria-label="Ziņas"></button>
-<button class="hotspot profile" aria-label="Profils"></button>
-<button class="hotspot profiles" aria-label="Ieteiktie profili"></button>
+<button class="hotspot menu" aria-label="Izvēlne" onclick="openPanel('menu')"></button>
+<button class="hotspot language" aria-label="Valoda" onclick="openPanel('language')"></button>
+<button class="hotspot vip" aria-label="VIP" onclick="openPanel('vip')"></button>
+<button class="hotspot gifts" aria-label="Dāvanas" onclick="openPanel('gifts')"></button>
+<button class="hotspot notifications" aria-label="Paziņojumi" onclick="openPanel('notifications')"></button>
+<button class="hotspot messages" aria-label="Ziņas" onclick="openPanel('messages')"></button>
+<button class="hotspot profile" aria-label="Profils" onclick="openPanel('profile')"></button>
+<button class="hotspot profiles" aria-label="Ieteiktie profili" onclick="openPanel('profiles')"></button>
 <button class="hotspot rooms" aria-label="Istabas" onclick="openRooms()"></button>
 <button class="hotspot compatibility" aria-label="Saderība" onclick="openSection('compatibilityWindow')"></button>
 <button class="hotspot spark" aria-label="Dzirksts" onclick="openSection('sparkWindow')"></button>
 <button class="hotspot support" aria-label="Tu neesi viens" onclick="openSection('supportWindow')"></button>
 <button class="hotspot ads" aria-label="Sludinājumi" onclick="openSection('adsWindow')"></button>
-<button class="hotspot premium" aria-label="VIP Premium"></button>
-<button class="hotspot gift-bottom" aria-label="Dāvanas"></button>
+<button class="hotspot premium" aria-label="VIP Premium" onclick="openPanel('vip')"></button>
+<button class="hotspot gift-bottom" aria-label="Dāvanas" onclick="openPanel('gifts')"></button>
 </div>
 
 <!-- ISTABAS -->
@@ -117,57 +133,18 @@ alt="Love Together — oriģinālais dizains">
 <button onclick="showRoomTab('privateTab',this)">✉️ Privātās ziņas</button>
 </div>
 
-<!-- 9 PARASTĀS ISTABAS -->
 <div id="publicTab">
-<div class="notice">
-💜 Publiskās sarunu istabas ir bez maksas. Lai pievienotos, nepieciešama reģistrācija.
-</div>
+<div class="notice">💜 Publiskās sarunu istabas ir bez maksas. Lai pievienotos, nepieciešama reģistrācija.</div>
 
-<div class="room-card">
-<h3>🌍 Vispārējā saruna</h3>
-<p>Brīvas sarunas un jaunas iepazīšanās.</p>
-<button onclick="registrationNotice()">Pievienoties</button>
-</div>
-<div class="room-card">
-<h3>🌈 LGBTQ+ kopiena</h3>
-<p>Droša un iekļaujoša kopiena ikvienam.</p>
-<button onclick="registrationNotice()">Pievienoties</button>
-</div>
-<div class="room-card">
-<h3>🇱🇻 Latviešu čats</h3>
-<p>Sarunas latviešu valodā.</p>
-<button onclick="registrationNotice()">Pievienoties</button>
-</div>
-<div class="room-card">
-<h3>🇩🇪 Vācu čats</h3>
-<p>Sarunas vācu valodā.</p>
-<button onclick="registrationNotice()">Pievienoties</button>
-</div>
-<div class="room-card">
-<h3>🇷🇺 Krievu čats</h3>
-<p>Sarunas krievu valodā.</p>
-<button onclick="registrationNotice()">Pievienoties</button>
-</div>
-<div class="room-card">
-<h3>🌍 Angļu čats</h3>
-<p>Sarunas angļu valodā.</p>
-<button onclick="registrationNotice()">Pievienoties</button>
-</div>
-<div class="room-card">
-<h3>🇱🇹 Lietuviešu čats</h3>
-<p>Sarunas lietuviešu valodā.</p>
-<button onclick="registrationNotice()">Pievienoties</button>
-</div>
-<div class="room-card">
-<h3>🇪🇪 Igauņu čats</h3>
-<p>Sarunas igauņu valodā.</p>
-<button onclick="registrationNotice()">Pievienoties</button>
-</div>
-<div class="room-card">
-<h3>🇵🇱 Poļu čats</h3>
-<p>Sarunas poļu valodā.</p>
-<button onclick="registrationNotice()">Pievienoties</button>
-</div>
+<div class="room-card"><h3>🌍 Vispārējā saruna</h3><p>Brīvas sarunas un jaunas iepazīšanās.</p><button onclick="registrationNotice()">Pievienoties</button></div>
+<div class="room-card"><h3>🌈 LGBTQ+ kopiena</h3><p>Droša un iekļaujoša kopiena ikvienam.</p><button onclick="registrationNotice()">Pievienoties</button></div>
+<div class="room-card"><h3>🇱🇻 Latviešu čats</h3><p>Sarunas latviešu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
+<div class="room-card"><h3>🇩🇪 Vācu čats</h3><p>Sarunas vācu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
+<div class="room-card"><h3>🇷🇺 Krievu čats</h3><p>Sarunas krievu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
+<div class="room-card"><h3>🌍 Angļu čats</h3><p>Sarunas angļu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
+<div class="room-card"><h3>🇱🇹 Lietuviešu čats</h3><p>Sarunas lietuviešu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
+<div class="room-card"><h3>🇪🇪 Igauņu čats</h3><p>Sarunas igauņu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
+<div class="room-card"><h3>🇵🇱 Poļu čats</h3><p>Sarunas poļu valodā.</p><button onclick="registrationNotice()">Pievienoties</button></div>
 
 <div class="room-card">
 <h3>🔞 Intīmā istaba — Premium</h3>
@@ -176,11 +153,8 @@ alt="Love Together — oriģinālais dizains">
 </div>
 </div>
 
-<!-- ANONĪMAIS ČATS -->
 <div id="anonymousTab" class="hidden">
-<div class="notice">
-🌍 Anonīmais čats ir bez maksas un bez reģistrācijas. Izvēlies pagaidu segvārdu un istabu.
-</div>
+<div class="notice">🌍 Anonīmais čats ir bez maksas un bez reģistrācijas. Izvēlies pagaidu segvārdu un istabu.</div>
 <label for="nickname">Tavs pagaidu segvārds:</label>
 <input id="nickname" maxlength="24" placeholder="Ievadi segvārdu">
 
@@ -213,11 +187,8 @@ alt="Love Together — oriģinālais dizains">
 </div>
 </div>
 
-<!-- PRIVĀTĀS ZIŅAS -->
 <div id="privateTab" class="hidden">
-<div class="notice">
-✉️ Privātās ziņas ir paredzētas reģistrētiem lietotājiem.
-</div>
+<div class="notice">✉️ Privātās ziņas ir paredzētas reģistrētiem lietotājiem.</div>
 <button class="action-button" onclick="registrationNotice()">Pieslēgties / Reģistrēties</button>
 </div>
 
@@ -254,6 +225,14 @@ alt="Love Together — oriģinālais dizains">
 <button class="section-close" onclick="closeAllSections()">✕</button>
 <h2>📢 Sludinājumi</h2>
 <p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
+</div>
+</div>
+
+<div class="section-window" id="panelWindow">
+<div class="section-box">
+<button class="section-close" onclick="closeAllSections()">✕</button>
+<h2 id="panelTitle"></h2>
+<div id="panelContent"></div>
 </div>
 </div>
 
@@ -327,18 +306,97 @@ document.getElementById('chatMessages').innerHTML='';
 document.getElementById('chatInput').value='';
 }
 
+const uiText={
+lv:{menu:'Izvēlne',language:'Valoda',vip:'VIP / Premium',gifts:'Dāvanas',notifications:'Paziņojumi',messages:'Ziņas',profile:'Profils',profiles:'Ieteiktie profili',menuText:'Izvēlies sadaļu',profileText:'Profila reģistrāciju un rediģēšanu pieslēgsim nākamajā solī.',messagesText:'Privātajām ziņām nepieciešams reģistrēts profils.',notificationsText:'Te parādīsies tavi paziņojumi.',giftsText:'Dāvanu nosūtīšanas funkciju pieslēgsim nākamajā solī.',vipText:'VIP / Premium piedāvās papildu iespējas visās vietnes sadaļās.',profilesText:'Šeit būs ieteiktie profili. Profilu ielādi pieslēgsim nākamajā solī.',languageText:'Izvēlies vietnes valodu:'},
+ru:{menu:'Меню',language:'Язык',vip:'VIP / Premium',gifts:'Подарки',notifications:'Уведомления',messages:'Сообщения',profile:'Профиль',profiles:'Рекомендуемые профили',menuText:'Выбери раздел',profileText:'Регистрация и редактирование профиля будут добавлены позже.',messagesText:'Для личных сообщений нужен зарегистрированный профиль.',notificationsText:'Здесь будут отображаться уведомления.',giftsText:'Отправка подарков будет подключена позже.',vipText:'VIP / Premium откроет дополнительные возможности.',profilesText:'Здесь будут рекомендуемые профили.',languageText:'Выбери язык сайта:'},
+de:{menu:'Menü',language:'Sprache',vip:'VIP / Premium',gifts:'Geschenke',notifications:'Benachrichtigungen',messages:'Nachrichten',profile:'Profil',profiles:'Empfohlene Profile',menuText:'Bereich auswählen',profileText:'Profilregistrierung und Bearbeitung folgen später.',messagesText:'Für private Nachrichten ist ein registriertes Profil erforderlich.',notificationsText:'Hier erscheinen deine Benachrichtigungen.',giftsText:'Die Geschenkfunktion wird später verbunden.',vipText:'VIP / Premium bietet zusätzliche Funktionen.',profilesText:'Hier erscheinen empfohlene Profile.',languageText:'Wähle die Sprache der Website:'},
+en:{menu:'Menu',language:'Language',vip:'VIP / Premium',gifts:'Gifts',notifications:'Notifications',messages:'Messages',profile:'Profile',profiles:'Suggested profiles',menuText:'Choose a section',profileText:'Profile registration and editing will be added later.',messagesText:'A registered profile is required for private messages.',notificationsText:'Your notifications will appear here.',giftsText:'The gift feature will be connected later.',vipText:'VIP / Premium will offer extra features.',profilesText:'Suggested profiles will appear here.',languageText:'Choose the website language:'},
+lt:{menu:'Meniu',language:'Kalba',vip:'VIP / Premium',gifts:'Dovanos',notifications:'Pranešimai',messages:'Žinutės',profile:'Profilis',profiles:'Rekomenduojami profiliai',menuText:'Pasirinkite skiltį',profileText:'Profilio registraciją ir redagavimą pridėsime vėliau.',messagesText:'Asmeninėms žinutėms reikia registruoto profilio.',notificationsText:'Čia bus rodomi pranešimai.',giftsText:'Dovanų funkciją prijungsime vėliau.',vipText:'VIP / Premium suteiks papildomų galimybių.',profilesText:'Čia bus rekomenduojami profiliai.',languageText:'Pasirinkite svetainės kalbą:'},
+et:{menu:'Menüü',language:'Keel',vip:'VIP / Premium',gifts:'Kingitused',notifications:'Teavitused',messages:'Sõnumid',profile:'Profiil',profiles:'Soovitatud profiilid',menuText:'Vali jaotis',profileText:'Profiili registreerimine lisatakse hiljem.',messagesText:'Privaatsõnumite jaoks on vaja registreeritud profiili.',notificationsText:'Siin kuvatakse teavitused.',giftsText:'Kingituste funktsioon lisatakse hiljem.',vipText:'VIP / Premium pakub lisavõimalusi.',profilesText:'Siin kuvatakse soovitatud profiilid.',languageText:'Vali veebisaidi keel:'},
+pl:{menu:'Menu',language:'Język',vip:'VIP / Premium',gifts:'Prezenty',notifications:'Powiadomienia',messages:'Wiadomości',profile:'Profil',profiles:'Polecane profile',menuText:'Wybierz sekcję',profileText:'Rejestrację i edycję profilu dodamy później.',messagesText:'Do prywatnych wiadomości wymagany jest zarejestrowany profil.',notificationsText:'Tutaj pojawią się powiadomienia.',giftsText:'Funkcję prezentów podłączymy później.',vipText:'VIP / Premium zapewni dodatkowe możliwości.',profilesText:'Tutaj pojawią się polecane profile.',languageText:'Wybierz język strony:'}
+};
+
+let siteLanguage='lv';
+
+const langNames={
+lv:'🇱🇻 Latviešu',
+ru:'🇷🇺 Русский',
+de:'🇩🇪 Deutsch',
+en:'🇬🇧 English',
+lt:'🇱🇹 Lietuvių',
+et:'🇪🇪 Eesti',
+pl:'🇵🇱 Polski'
+};
+
+function openPanel(type){
+closeAllSections();
+const t=uiText[siteLanguage];
+let title='',html='';
+
+if(type==='language'){
+title=t.language;
+html='<p>'+t.languageText+'</p><div class="language-options">'+
+Object.keys(langNames).map(k=>'<button class="'+(k===siteLanguage?'selected':'')+'" onclick="setSiteLanguage(\''+k+'\')">'+langNames[k]+'</button>').join('')+
+'</div>';
+}else if(type==='menu'){
+title=t.menu;
+html='<p>'+t.menuText+'</p><div class="panel-list">'+
+[['rooms','💬'],['compatibility','💞'],['spark','✨'],['support','🤝'],['ads','📢'],['profile','👤'],['messages','✉️'],['vip','👑'],['gifts','🎁']].map(([k,ic])=>
+'<button class="panel-action" onclick="menuNavigate(\''+k+'\')">'+ic+' '+(t[k]||k)+'</button>').join('')+
+'</div>';
+}else{
+const data={
+vip:['vip','👑',t.vipText],
+gifts:['gifts','🎁',t.giftsText],
+notifications:['notifications','🔔',t.notificationsText],
+messages:['messages','✉️',t.messagesText],
+profile:['profile','👤',t.profileText],
+profiles:['profiles','💗',t.profilesText]
+};
+const d=data[type];
+title=d[1]+' '+t[d[0]];
+html='<p>'+d[2]+'</p>';
+if(type==='profile'||type==='messages'){
+html+='<div class="panel-list"><button class="panel-action" onclick="registrationNotice()">Pieslēgties / Reģistrēties</button></div>';
+}
+}
+
+document.getElementById('panelTitle').textContent=title;
+document.getElementById('panelContent').innerHTML=html;
+document.getElementById('panelWindow').style.display='block';
+}
+
+function setSiteLanguage(code){
+siteLanguage=code;
+document.documentElement.lang=code;
+openPanel('language');
+}
+
+function menuNavigate(key){
+if(key==='rooms'){openRooms();return}
+const ids={
+compatibility:'compatibilityWindow',
+spark:'sparkWindow',
+support:'supportWindow',
+ads:'adsWindow'
+};
+if(ids[key]){openSection(ids[key]);return}
+openPanel(key);
+}
+
 document.addEventListener('keydown',function(event){
 if(event.key==='Escape')closeAllSections();
 });
 </script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://nkfleswuwchywikswrek.supabase.co";
 const SUPABASE_KEY = "sb_publishable_CbjVdSoEL_WzJ1wILYuHGw_A5u-6SbI";
 
 const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
 </script>
 </body>
