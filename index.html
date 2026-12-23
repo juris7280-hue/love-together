@@ -47,5 +47,90 @@ alt="Love Together — oriģinālais dizains">
 <button class="hotspot premium" aria-label="VIP Premium"></button>
 <button class="hotspot gift-bottom" aria-label="Dāvanas"></button>
 </div>
+<style>
+.room-window{
+display:none;position:fixed;inset:0;z-index:1000;
+background:rgba(15,0,25,.94);color:white;
+padding:25px;overflow:auto;font-family:Arial
+}
+.room-box{
+max-width:650px;margin:35px auto;padding:25px;
+border:2px solid #ed55bb;border-radius:22px;
+background:linear-gradient(145deg,#390044,#180020);
+}
+.room-box h2{color:#ffd36b;text-align:center}
+.room-card{
+padding:15px;margin:12px 0;border:1px solid #e65bc0;
+border-radius:14px;background:#4b124e;
+}
+.room-card button,.room-close{
+padding:10px 20px;border:0;border-radius:20px;
+background:linear-gradient(90deg,#ffbd45,#ff6d9d);
+color:#421044;font-weight:bold;cursor:pointer
+}
+.room-close{float:right}
+#chatMessages{
+height:180px;overflow:auto;background:#210b30;
+padding:12px;border-radius:12px;margin:15px 0
+}
+#chatInput{width:72%;padding:12px;border-radius:10px}
+</style>
+
+<div class="room-window" id="roomWindow">
+<div class="room-box">
+<button class="room-close" onclick="closeRooms()">✕</button>
+<h2>❤️ Istabas</h2>
+<p style="text-align:center">Izvēlies sarunu istabu!</p>
+
+<div class="room-card">
+<h3>💬 Draudzības istaba</h3>
+<p>Iepazīšanās un draudzīgas sarunas.</p>
+<button onclick="joinRoom('Draudzības istaba')">Pievienoties</button>
+</div>
+
+<div class="room-card">
+<h3>❤️ Mīlestības istaba</h3>
+<p>Par attiecībām un mīlestību.</p>
+<button onclick="joinRoom('Mīlestības istaba')">Pievienoties</button>
+</div>
+
+<div class="room-card">
+<h3>🌈 Brīvā istaba</h3>
+<p>Atvērta un iekļaujoša sarunu telpa.</p>
+<button onclick="joinRoom('Brīvā istaba')">Pievienoties</button>
+</div>
+
+<div id="chatArea" style="display:none">
+<h2 id="roomTitle"></h2>
+<p>Anonīma saruna</p>
+<div id="chatMessages"></div>
+<input id="chatInput" placeholder="Raksti ziņu...">
+<button onclick="sendChat()">Sūtīt</button>
+</div>
+</div>
+</div>
+
+<script>
+function closeRooms(){
+document.getElementById('roomWindow').style.display='none';
+}
+function joinRoom(name){
+document.getElementById('chatArea').style.display='block';
+document.getElementById('roomTitle').textContent='❤️ '+name;
+document.getElementById('chatMessages').innerHTML=
+'<p>Laipni lūgts! Sāc sarunu.</p>';
+}
+function sendChat(){
+const input=document.getElementById('chatInput');
+if(!input.value.trim())return;
+const msg=document.createElement('p');
+msg.textContent='Tu: '+input.value;
+document.getElementById('chatMessages').appendChild(msg);
+input.value='';
+}
+document.querySelector('.rooms').onclick=function(){
+document.getElementById('roomWindow').style.display='block';
+};
+</script>
 </body>
 </html>
