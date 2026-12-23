@@ -26,36 +26,64 @@ body{margin:0;background:#160020;font-family:Arial,sans-serif}
 .ads{left:82%;top:41%;width:17%;height:38%}
 .premium{left:3%;top:82%;width:47%;height:16%}
 .gift-bottom{left:51%;top:82%;width:46%;height:16%}
+
 .room-window,.section-window{
 display:none;position:fixed;inset:0;z-index:1000;
-background:rgba(15,0,25,.94);color:white;
-padding:25px;overflow:auto;font-family:Arial
+background:rgba(15,0,25,.96);color:white;
+padding:18px;overflow:auto;font-family:Arial
 }
 .room-box,.section-box{
-max-width:650px;margin:35px auto;padding:25px;
+max-width:700px;margin:20px auto;padding:22px;
 border:2px solid #ed55bb;border-radius:22px;
 background:linear-gradient(145deg,#390044,#180020);
 }
-.room-box h2,.section-box h2{color:#ffd36b;text-align:center}
-.room-card{
-padding:15px;margin:12px 0;border:1px solid #e65bc0;
-border-radius:14px;background:#4b124e;
-}
-.room-card button,.room-close,.section-close{
-padding:10px 20px;border:0;border-radius:20px;
+h2{color:#ffd36b;text-align:center}
+.room-close,.section-close,.action-button{
+padding:10px 18px;border:0;border-radius:20px;
 background:linear-gradient(90deg,#ffbd45,#ff6d9d);
 color:#421044;font-weight:bold;cursor:pointer
 }
 .room-close,.section-close{float:right}
+.room-intro{text-align:center;line-height:1.5}
+.room-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.room-tabs button{
+flex:1;min-width:130px;padding:12px;border:1px solid #e65bc0;
+border-radius:12px;background:#4b124e;color:white;cursor:pointer
+}
+.room-tabs button.active{background:#a52c91;border-color:#ffd36b}
+.room-card{
+padding:14px;margin:10px 0;border:1px solid #e65bc0;
+border-radius:14px;background:#4b124e;
+}
+.room-card h3{margin:0 0 7px}
+.room-card p{line-height:1.4;margin:6px 0 12px}
+.room-card button{
+padding:9px 16px;border:0;border-radius:18px;
+background:linear-gradient(90deg,#ffbd45,#ff6d9d);
+color:#421044;font-weight:bold;cursor:pointer
+}
+.notice{
+padding:13px;margin:12px 0;border:1px solid #d65bbd;
+border-radius:12px;background:#2b1039;line-height:1.5
+}
+#chatArea{display:none;margin-top:18px}
 #chatMessages{
 height:180px;overflow:auto;background:#210b30;
-padding:12px;border-radius:12px;margin:15px 0
+padding:12px;border-radius:12px;margin:15px 0;
+line-height:1.4
 }
-#chatInput{width:72%;padding:12px;border-radius:10px}
+#chatInput,#nickname{
+width:100%;padding:12px;border-radius:10px;
+border:1px solid #e65bc0;margin:8px 0
+}
+.chat-controls{display:flex;gap:8px;flex-wrap:wrap}
+.chat-controls input{flex:1;min-width:150px}
 .section-box p{text-align:center;line-height:1.5}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
+
 <div class="design">
 <img src="Love%20Together_%20Iepaz%C4%AB%C5%A1an%C4%81s%20bez%20robe%C5%BE%C4%81m.png"
 alt="Love Together — oriģinālais dizains">
@@ -76,41 +104,130 @@ alt="Love Together — oriģinālais dizains">
 <button class="hotspot gift-bottom" aria-label="Dāvanas"></button>
 </div>
 
+<!-- ISTABAS -->
 <div class="room-window" id="roomWindow">
 <div class="room-box">
-<button class="room-close" onclick="closeRooms()">✕</button>
+<button class="room-close" onclick="closeAllSections()">✕</button>
 <h2>❤️ Istabas</h2>
-<p style="text-align:center">Izvēlies sarunu istabu!</p>
+<p class="room-intro">Izvēlies, kā vēlies sarunāties!</p>
 
-<div class="room-card">
-<h3>💬 Draudzības istaba</h3>
-<p>Iepazīšanās un draudzīgas sarunas.</p>
-<button onclick="joinRoom('Draudzības istaba')">Pievienoties</button>
-</div>
-<div class="room-card">
-<h3>❤️ Mīlestības istaba</h3>
-<p>Par attiecībām un mīlestību.</p>
-<button onclick="joinRoom('Mīlestības istaba')">Pievienoties</button>
-</div>
-<div class="room-card">
-<h3>🌈 Brīvā istaba</h3>
-<p>Atvērta un iekļaujoša sarunu telpa.</p>
-<button onclick="joinRoom('Brīvā istaba')">Pievienoties</button>
+<div class="room-tabs">
+<button class="active" onclick="showRoomTab('publicTab',this)">💬 Parastās istabas</button>
+<button onclick="showRoomTab('anonymousTab',this)">🌍 Anonīmais čats</button>
+<button onclick="showRoomTab('privateTab',this)">✉️ Privātās ziņas</button>
 </div>
 
-<div id="chatArea" style="display:none">
-<h2 id="roomTitle"></h2>
-<p>Anonīma saruna</p>
+<!-- 9 PARASTĀS ISTABAS -->
+<div id="publicTab">
+<div class="notice">
+💜 Publiskās sarunu istabas ir bez maksas. Lai pievienotos, nepieciešama reģistrācija.
+</div>
+
+<div class="room-card">
+<h3>🌍 Vispārējā saruna</h3>
+<p>Brīvas sarunas un jaunas iepazīšanās.</p>
+<button onclick="registrationNotice()">Pievienoties</button>
+</div>
+<div class="room-card">
+<h3>🌈 LGBTQ+ kopiena</h3>
+<p>Droša un iekļaujoša kopiena ikvienam.</p>
+<button onclick="registrationNotice()">Pievienoties</button>
+</div>
+<div class="room-card">
+<h3>🇱🇻 Latviešu čats</h3>
+<p>Sarunas latviešu valodā.</p>
+<button onclick="registrationNotice()">Pievienoties</button>
+</div>
+<div class="room-card">
+<h3>🇩🇪 Vācu čats</h3>
+<p>Sarunas vācu valodā.</p>
+<button onclick="registrationNotice()">Pievienoties</button>
+</div>
+<div class="room-card">
+<h3>🇷🇺 Krievu čats</h3>
+<p>Sarunas krievu valodā.</p>
+<button onclick="registrationNotice()">Pievienoties</button>
+</div>
+<div class="room-card">
+<h3>🌍 Angļu čats</h3>
+<p>Sarunas angļu valodā.</p>
+<button onclick="registrationNotice()">Pievienoties</button>
+</div>
+<div class="room-card">
+<h3>🇱🇹 Lietuviešu čats</h3>
+<p>Sarunas lietuviešu valodā.</p>
+<button onclick="registrationNotice()">Pievienoties</button>
+</div>
+<div class="room-card">
+<h3>🇪🇪 Igauņu čats</h3>
+<p>Sarunas igauņu valodā.</p>
+<button onclick="registrationNotice()">Pievienoties</button>
+</div>
+<div class="room-card">
+<h3>🇵🇱 Poļu čats</h3>
+<p>Sarunas poļu valodā.</p>
+<button onclick="registrationNotice()">Pievienoties</button>
+</div>
+
+<div class="room-card">
+<h3>🔞 Intīmā istaba — Premium</h3>
+<p>Maksas Premium istaba. Nepieciešama neatkarīga 18+ vecuma pārbaude.</p>
+<button onclick="premiumNotice()">Premium piekļuve</button>
+</div>
+</div>
+
+<!-- ANONĪMAIS ČATS -->
+<div id="anonymousTab" class="hidden">
+<div class="notice">
+🌍 Anonīmais čats ir bez maksas un bez reģistrācijas. Izvēlies pagaidu segvārdu un istabu.
+</div>
+<label for="nickname">Tavs pagaidu segvārds:</label>
+<input id="nickname" maxlength="24" placeholder="Ievadi segvārdu">
+
+<div id="anonymousRooms">
+<div class="room-card"><h3>🌍 Vispārējā saruna</h3><button onclick="startAnonymous('Vispārējā saruna')">Ienākt</button></div>
+<div class="room-card"><h3>🌈 LGBTQ+ kopiena</h3><button onclick="startAnonymous('LGBTQ+ kopiena')">Ienākt</button></div>
+<div class="room-card"><h3>🇱🇻 Latviešu čats</h3><button onclick="startAnonymous('Latviešu čats')">Ienākt</button></div>
+<div class="room-card"><h3>🇩🇪 Vācu čats</h3><button onclick="startAnonymous('Vācu čats')">Ienākt</button></div>
+<div class="room-card"><h3>🇷🇺 Krievu čats</h3><button onclick="startAnonymous('Krievu čats')">Ienākt</button></div>
+<div class="room-card"><h3>🌍 Angļu čats</h3><button onclick="startAnonymous('Angļu čats')">Ienākt</button></div>
+<div class="room-card"><h3>🇱🇹 Lietuviešu čats</h3><button onclick="startAnonymous('Lietuviešu čats')">Ienākt</button></div>
+<div class="room-card"><h3>🇪🇪 Igauņu čats</h3><button onclick="startAnonymous('Igauņu čats')">Ienākt</button></div>
+<div class="room-card"><h3>🇵🇱 Poļu čats</h3><button onclick="startAnonymous('Poļu čats')">Ienākt</button></div>
+<div class="room-card">
+<h3>🔞 Intīmā istaba — Premium</h3>
+<p>Maksas piekļuve un neatkarīga 18+ vecuma pārbaude.</p>
+<button onclick="premiumNotice()">Premium piekļuve</button>
+</div>
+</div>
+
+<div id="chatArea">
+<h3 id="roomTitle"></h3>
+<div class="notice">Tu piedalies anonīmā sarunā ar pagaidu segvārdu.</div>
 <div id="chatMessages"></div>
+<div class="chat-controls">
 <input id="chatInput" placeholder="Raksti ziņu...">
-<button onclick="sendChat()">Sūtīt</button>
+<button class="action-button" onclick="sendChat()">Sūtīt</button>
 </div>
+<button class="action-button" onclick="leaveChat()">Iziet no istabas</button>
 </div>
 </div>
 
+<!-- PRIVĀTĀS ZIŅAS -->
+<div id="privateTab" class="hidden">
+<div class="notice">
+✉️ Privātās ziņas ir paredzētas reģistrētiem lietotājiem.
+</div>
+<button class="action-button" onclick="registrationNotice()">Pieslēgties / Reģistrēties</button>
+</div>
+
+</div>
+</div>
+
+<!-- PĀRĒJĀS SADAĻAS -->
 <div class="section-window" id="compatibilityWindow">
 <div class="section-box">
-<button class="section-close" onclick="closeSection('compatibilityWindow')">✕</button>
+<button class="section-close" onclick="closeAllSections()">✕</button>
 <h2>💞 Saderība</h2>
 <p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
 </div>
@@ -118,7 +235,7 @@ alt="Love Together — oriģinālais dizains">
 
 <div class="section-window" id="sparkWindow">
 <div class="section-box">
-<button class="section-close" onclick="closeSection('sparkWindow')">✕</button>
+<button class="section-close" onclick="closeAllSections()">✕</button>
 <h2>✨ Dzirksts</h2>
 <p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
 </div>
@@ -126,7 +243,7 @@ alt="Love Together — oriģinālais dizains">
 
 <div class="section-window" id="supportWindow">
 <div class="section-box">
-<button class="section-close" onclick="closeSection('supportWindow')">✕</button>
+<button class="section-close" onclick="closeAllSections()">✕</button>
 <h2>🤝 Tu neesi viens</h2>
 <p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
 </div>
@@ -134,7 +251,7 @@ alt="Love Together — oriģinālais dizains">
 
 <div class="section-window" id="adsWindow">
 <div class="section-box">
-<button class="section-close" onclick="closeSection('adsWindow')">✕</button>
+<button class="section-close" onclick="closeAllSections()">✕</button>
 <h2>📢 Sludinājumi</h2>
 <p>Šī sadaļa ir pieslēgta. Tās saturu izveidosim nākamajā solī.</p>
 </div>
@@ -146,33 +263,70 @@ document.querySelectorAll('.room-window,.section-window').forEach(function(panel
 panel.style.display='none';
 });
 }
+
 function openRooms(){
 closeAllSections();
 document.getElementById('roomWindow').style.display='block';
 }
-function closeRooms(){
-document.getElementById('roomWindow').style.display='none';
-}
+
 function openSection(id){
 closeAllSections();
 document.getElementById(id).style.display='block';
 }
-function closeSection(id){
-document.getElementById(id).style.display='none';
+
+function showRoomTab(tabId,button){
+['publicTab','anonymousTab','privateTab'].forEach(function(id){
+document.getElementById(id).classList.add('hidden');
+});
+document.getElementById(tabId).classList.remove('hidden');
+document.querySelectorAll('.room-tabs button').forEach(function(btn){
+btn.classList.remove('active');
+});
+button.classList.add('active');
+document.getElementById('chatArea').style.display='none';
 }
-function joinRoom(name){
+
+function registrationNotice(){
+alert('Lai pievienotos publiskajai istabai vai izmantotu privātās ziņas, nepieciešama reģistrācija. Reģistrāciju pieslēgsim nākamajā izstrādes solī.');
+}
+
+function premiumNotice(){
+alert('Intīmā istaba ir maksas Premium funkcija. Pirms piekļuves būs nepieciešama neatkarīga 18+ vecuma pārbaude. Maksājumus un pārbaudi pieslēgsim atsevišķi.');
+}
+
+function startAnonymous(name){
+const nickname=document.getElementById('nickname').value.trim();
+if(!nickname){
+alert('Vispirms ievadi savu pagaidu segvārdu.');
+return;
+}
 document.getElementById('chatArea').style.display='block';
 document.getElementById('roomTitle').textContent='❤️ '+name;
-document.getElementById('chatMessages').innerHTML='<p>Laipni lūgts! Sāc sarunu.</p>';
+document.getElementById('chatMessages').innerHTML='<p>Laipni lūgts, '+escapeText(nickname)+'! Sāc sarunu.</p>';
 }
+
+function escapeText(value){
+const div=document.createElement('div');
+div.textContent=value;
+return div.innerHTML;
+}
+
 function sendChat(){
 const input=document.getElementById('chatInput');
+const nickname=document.getElementById('nickname').value.trim();
 if(!input.value.trim())return;
 const msg=document.createElement('p');
-msg.textContent='Tu: '+input.value;
+msg.textContent=nickname+': '+input.value.trim();
 document.getElementById('chatMessages').appendChild(msg);
 input.value='';
 }
+
+function leaveChat(){
+document.getElementById('chatArea').style.display='none';
+document.getElementById('chatMessages').innerHTML='';
+document.getElementById('chatInput').value='';
+}
+
 document.addEventListener('keydown',function(event){
 if(event.key==='Escape')closeAllSections();
 });
