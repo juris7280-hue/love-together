@@ -267,20 +267,92 @@ document.getElementById("panelTitle").textContent=title;
 document.getElementById("panelContent").innerHTML=html;
 document.getElementById("panelWindow").style.display="block";
 }
-  function openAuthForm(mode){
-const t=registrationText[siteLanguage];
-const title=mode==="register"?t.register:t.login;
-document.getElementById("panelTitle").textContent=title;
-document.getElementById("panelContent").innerHTML=`
-<div class="panel-list">
-<label>${t.email}</label>
-<input id="authEmail" type="email" placeholder="${t.email}">
-<label>${t.password}</label>
-<input id="authPassword" type="password" placeholder="${t.password}">
-${mode==="register"?`<label>${t.confirmPassword}</label><input id="authConfirmPassword" type="password" placeholder="${t.confirmPassword}">`:``}
-<button class="panel-action" onclick="submitAuth('${mode}')">${title}</button>
-</div>`;
+
+function openAuthForm(mode){
+  const t=registrationText[siteLanguage];
+  const title=mode==="register"?t.register:t.login;
+  document.getElementById("panelTitle").textContent=title;
+  document.getElementById("panelContent").innerHTML=`
+    <div class="panel-list">
+      ${mode==="register"?`
+        <label>${t.nickname}</label>
+        <input id="authNickname" type="text" required>
+        <label>${t.birthDate}</label>
+        <input id="authBirthDate" type="date" required>
+      `:""}
+      <label>${t.email}</label>
+      <input id="authEmail" type="email" placeholder="${t.email}" required>
+      <label>${t.password}</label>
+      <input id="authPassword" type="password" placeholder="${t.password}" required>
+      ${mode==="register"?`
+        <label>${t.confirmPassword}</label>
+        <input id="authConfirmPassword" type="password" placeholder="${t.confirmPassword}" required>
+      `:""}
+      <button class="panel-action" onclick="submitAuth('${mode}')">${title}</button>
+    </div>`;
 }
+  
+async function submitAuth(mode){
+  const email=document.getElementById("authEmail").value.trim();
+  const password=document.getElementById("authPassword").value;
+  const nickname=mode==="register"
+    ?document.getElementById("authNickname").value.trim()
+    :"";
+  const birthDate=mode==="register"
+    ?document.getElementById("authBirthDate").value
+    :"";
+
+  if(!email||!password){
+    alert("Aizpildi visus obligātos laukus!");
+    return;
+  }
+
+  if(mode==="register"){
+    const confirmPassword=document.getElementById("authConfirmPassword").value;
+    if(!nickname||!birthDate){
+      alert("Aizpildi visus obligātos laukus!");
+      return;
+    }
+    if(password!==confirmPassword){
+      alert("Paroles nesakrīt!");
+      return;
+    }
+    const age=(Date.now()-new Date(birthDate).getTime())/31557600000;
+    if(age<18){
+      alert("Reģistrācija pieejama tikai no 18 gadiem!");
+      return;
+    }
+  }
+
+  try{
+    let result;
+    if(mode==="register"){
+      result=await supabase.auth.signUp({
+        email,
+        password,
+        options:{
+          data:{nickname,birth_date:birthDate}
+        }
+      });
+    }else{
+      result=await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+    }
+
+    if(result.error) throw result.error;
+
+    alert(mode==="register"
+      ?"Pārbaudi savu e-pastu un apstiprini reģistrāciju!"
+      :"Veiksmīgi pieslēdzies!");
+
+  }catch(error){
+    alert(error.message);
+  }
+}
+
+
 function setSiteLanguage(code){
 if(!languages[code])return;
 siteLanguage=code;localStorage.setItem("loveTogetherLanguage",code);
