@@ -154,6 +154,17 @@ et:{lang:"ET⌄",tag:"Tutvumine ilma piirideta",profiles:"💗 Soovitatud profii
 pl:{lang:"PL⌄",tag:"Randki bez granic",profiles:"💗 Polecane profile",titles:["Pokoje","Dopasowanie","Iskra","Nie jesteś sam","Ogłoszenia"],descs:["Pokoje tematyczne,\nCzat anonimowy,\nWiadomości prywatne","Testy dopasowania,\nMoja idealna\nosoba","5 propozycji dziennie,\nPolecane profile","Wsparcie, rozmowy,\ndoświadczenie, porady","Ogłoszenia randkowe,\nróżne kategorie,\nwyszukiwanie"],vip:"Więcej możliwości we wszystkich sekcjach!",gift:"Prezenty",giftDesc:"Spraw radość i okaż zainteresowanie!"}
 };
 
+const registrationText = {
+lv:{nickname:"Segvārds",email:"E-pasts",password:"Parole",confirmPassword:"Atkārtot paroli",birthDate:"Dzimšanas datums",register:"Reģistrēties",login:"Pieteikties"},
+ru:{nickname:"Псевдоним",email:"Электронная почта",password:"Пароль",confirmPassword:"Повторить пароль",birthDate:"Дата рождения",register:"Зарегистрироваться",login:"Войти"},
+de:{nickname:"Spitzname",email:"E-Mail",password:"Passwort",confirmPassword:"Passwort wiederholen",birthDate:"Geburtsdatum",register:"Registrieren",login:"Anmelden"},
+en:{nickname:"Nickname",email:"Email",password:"Password",confirmPassword:"Confirm password",birthDate:"Date of birth",register:"Register",login:"Log in"},
+lt:{nickname:"Slapyvardis",email:"El. paštas",password:"Slaptažodis",confirmPassword:"Pakartokite slaptažodį",birthDate:"Gimimo data",register:"Registruotis",login:"Prisijungti"},
+et:{nickname:"Hüüdnimi",email:"E-post",password:"Parool",confirmPassword:"Korda parooli",birthDate:"Sünnikuupäev",register:"Registreeru",login:"Logi sisse"},
+pl:{nickname:"Pseudonim",email:"E-mail",password:"Hasło",confirmPassword:"Powtórz hasło",birthDate:"Data urodzenia",register:"Zarejestruj się",login:"Zaloguj się"}
+};
+
+
 function renderArtworkText(){
 const a=artworkText[siteLanguage]||artworkText.lv;
 document.getElementById("artLang").textContent=a.lang;
@@ -244,11 +255,31 @@ html=`<p>${t.menuText}</p><div class="panel-list">${items.map(([key,icon])=>`<bu
 }else{
 const data={vip:["vip","👑",t.vipText],gifts:["gifts","🎁",t.giftsText],notifications:["notifications","🔔",t.notificationsText],messages:["messages","✉️",t.messagesText],profile:["profile","👤",t.profileText],profiles:["profiles","💗",t.profilesText]};
 const item=data[type];title=item[1]+" "+t[item[0]];html=`<p>${item[2]}</p>`;
-if(type==="profile"||type==="messages")html+=`<div class="panel-list"><button class="panel-action" onclick="registrationNotice()">${t.login}</button></div>`;
+if(type==="profile"){
+html+=`<div class="panel-list">
+<button class="panel-action" onclick="openAuthForm('register')">${registrationText[siteLanguage].register}</button>
+<button class="panel-action" onclick="openAuthForm('login')">${registrationText[siteLanguage].login}</button>
+</div>`;
+}
+if(type==="messages")html+=`<div class="panel-list"><button class="panel-action" onclick="registrationNotice()">${t.login}</button></div>`;
 }
 document.getElementById("panelTitle").textContent=title;
 document.getElementById("panelContent").innerHTML=html;
 document.getElementById("panelWindow").style.display="block";
+}
+  function openAuthForm(mode){
+const t=registrationText[siteLanguage];
+const title=mode==="register"?t.register:t.login;
+document.getElementById("panelTitle").textContent=title;
+document.getElementById("panelContent").innerHTML=`
+<div class="panel-list">
+<label>${t.email}</label>
+<input id="authEmail" type="email" placeholder="${t.email}">
+<label>${t.password}</label>
+<input id="authPassword" type="password" placeholder="${t.password}">
+${mode==="register"?`<label>${t.confirmPassword}</label><input id="authConfirmPassword" type="password" placeholder="${t.confirmPassword}">`:``}
+<button class="panel-action" onclick="submitAuth('${mode}')">${title}</button>
+</div>`;
 }
 function setSiteLanguage(code){
 if(!languages[code])return;
