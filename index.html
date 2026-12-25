@@ -274,12 +274,6 @@ html=`<p>${t.menuText}</p><div class="panel-list">${items.map(([key,icon])=>`<bu
 }else{
 const data={vip:["vip","👑",t.vipText],gifts:["gifts","🎁",t.giftsText],notifications:["notifications","🔔",t.notificationsText],messages:["messages","✉️",t.messagesText],profile:["profile","👤",t.profileText],profiles:["profiles","💗",t.profilesText]};
 const item=data[type];title=item[1]+" "+t[item[0]];html=`<p>${item[2]}</p>`;
-if(type==="profile"){
-html+=`<div class="panel-list">
-<button class="panel-action" onclick="openAuthForm('register')">${registrationText[siteLanguage].register}</button>
-<button class="panel-action" onclick="openAuthForm('login')">${registrationText[siteLanguage].login}</button>
-</div>`;
-}
 if(type==="messages")html+=`<div class="panel-list"><button class="panel-action" onclick="registrationNotice()">${t.login}</button></div>`;
 }
 document.getElementById("panelTitle").textContent=title;
@@ -288,6 +282,7 @@ document.getElementById("panelWindow").style.display="block";
 }
 
 function openAuthForm(mode){
+  closeAllSections();
   const t=registrationText[siteLanguage];
   const title=mode==="register"?t.register:t.login;
   document.getElementById("panelTitle").textContent=title;
@@ -315,6 +310,7 @@ ${mode==="register"?t.login:t.register}
 </a>
 </p>
     </div>`;
+  document.getElementById("panelWindow").style.display="block";
 }
   
 async function submitAuth(mode){
