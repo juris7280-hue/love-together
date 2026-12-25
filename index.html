@@ -52,6 +52,12 @@ h2{color:#ffd36b;text-align:center}
 .section-box p{text-align:center;line-height:1.5}
 .panel-list{display:grid;gap:10px;margin-top:18px}
 .panel-action{display:block;width:100%;padding:13px;border:0;border-radius:18px;background:linear-gradient(90deg,#ffbd45,#ff6d9d);color:#421044;font-weight:bold;cursor:pointer}
+.profile-form{display:grid;gap:9px;margin-top:16px;line-height:1.35}
+.profile-form label{color:#ffe7f7;font-size:14px}
+.profile-form input,.profile-form select,.profile-form textarea{width:100%;padding:11px;border:1px solid #e65bc0;border-radius:10px;background:#fff;color:#24102b;font:14px Arial}
+.profile-form textarea{min-height:90px;resize:vertical}
+.profile-status{padding:10px;border-radius:10px;background:#2b1039;color:#ffe7f7;line-height:1.4}
+
 .language-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .language-options button{padding:13px;border:1px solid #e65bc0;border-radius:12px;background:#4b124e;color:white;font-size:16px;cursor:pointer}
 .language-options button.selected{border:2px solid #ffd36b;background:#74216c}
@@ -275,10 +281,67 @@ html=`<p>${t.menuText}</p><div class="panel-list">${items.map(([key,icon])=>`<bu
 const data={vip:["vip","👑",t.vipText],gifts:["gifts","🎁",t.giftsText],notifications:["notifications","🔔",t.notificationsText],messages:["messages","✉️",t.messagesText],profile:["profile","👤",t.profileText],profiles:["profiles","💗",t.profilesText]};
 const item=data[type];title=item[1]+" "+t[item[0]];html=`<p>${item[2]}</p>`;
 if(type==="messages")html+=`<div class="panel-list"><button class="panel-action" onclick="registrationNotice()">${t.login}</button></div>`;
+if(type==="profile")html=`<div id="profileEditor"><p style="text-align:center">Ielādē profilu...</p></div>`;
 }
 document.getElementById("panelTitle").textContent=title;
 document.getElementById("panelContent").innerHTML=html;
 document.getElementById("panelWindow").style.display="block";
+if(type==="profile")loadProfileEditor();
+}
+
+async function loadProfileEditor(){
+  const host=document.getElementById("profileEditor");
+  if(!host)return;
+  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+  if(authError||!user){
+    host.innerHTML=`<p style="text-align:center">Lai izveidotu profilu, vispirms pieslēdzies.</p>
+      <div class="panel-list">
+        <button class="panel-action" onclick="openAuthForm('register')">Reģistrēties</button>
+        <button class="panel-action" onclick="openAuthForm('login')">Pieteikties</button>
+      </div>`;
+    return;
+  }
+  const {data:profile,error}=await supabaseClient.from("profiles")
+    .select("nickname,birth_date,bio,city,gender,orientation,main_photo")
+    .eq("user_id",user.id).maybeSingle();
+  if(error){host.innerHTML=`<div class="profile-status">Neizdevās ielādēt profilu: ${escapeProfileText(error.message)}</div>`;return;}
+  const p=profile||{};
+  host.innerHTML=`
+    <form class="profile-form" onsubmit="saveProfile(event)">
+      <label for="profileNickname">Segvārds</label>
+      <input id="profileNickname" maxlength="30" required value="${escapeProfileText(p.nickname||user.user_metadata?.nickname||"")}">
+      <label for="profileBirthDate">Dzimšanas datums</label>
+      <input id="profileBirthDate" type="date" required value="${escapeProfileText(p.birth_date||user.user_metadata?.birth_date||"")}">
+      <label for="profileCity">Pilsēta</label><input id="profileCity" maxlength="80" value="${escapeProfileText(p.city||"")}">
+      <label for="profileGender">Dzimums</label>
+      <select id="profileGender"><option value="">Izvēlies</option><option value="woman">Sieviete</option><option value="man">Vīrietis</option><option value="nonbinary">Nebinārs</option><option value="other">Cits</option></select>
+      <label for="profileOrientation">Orientācija</label>
+      <select id="profileOrientation"><option value="">Izvēlies</option><option value="heterosexual">Heteroseksuāla</option><option value="gay">Gejs / lesbiete</option><option value="bisexual">Biseksuāla</option><option value="pansexual">Panseksuāla</option><option value="other">Cita</option></select>
+      <label for="profileBio">Par mani</label><textarea id="profileBio" maxlength="1000">${escapeProfileText(p.bio||"")}</textarea>
+      <label for="profilePhoto">Galvenās fotogrāfijas saite (URL)</label><input id="profilePhoto" type="url" value="${escapeProfileText(p.main_photo||"")}" placeholder="https://...">
+      <button class="panel-action" type="submit">Saglabāt profilu</button>
+      <div id="profileSaveStatus" class="profile-status" role="status">Tavi dati būs redzami tavā profilā.</div>
+    </form>`;
+  document.getElementById("profileGender").value=p.gender||"";
+  document.getElementById("profileOrientation").value=p.orientation||"";
+}
+function escapeProfileText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+async function saveProfile(event){
+  event.preventDefault();
+  const status=document.getElementById("profileSaveStatus");
+  status.textContent="Saglabā...";
+  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+  if(authError||!user){status.textContent="Vispirms pieslēdzies savam kontam.";return;}
+  const birthDate=document.getElementById("profileBirthDate").value;
+  const age=(Date.now()-new Date(birthDate).getTime())/31557600000;
+  if(!birthDate||age<18){status.textContent="Profilu var izveidot tikai no 18 gadu vecuma.";return;}
+  const values={user_id:user.id,nickname:document.getElementById("profileNickname").value.trim(),birth_date:birthDate,city:document.getElementById("profileCity").value.trim(),gender:document.getElementById("profileGender").value,orientation:document.getElementById("profileOrientation").value,bio:document.getElementById("profileBio").value.trim(),main_photo:document.getElementById("profilePhoto").value.trim()};
+  if(!values.nickname){status.textContent="Ievadi segvārdu.";return;}
+  const {data:existing,error:findError}=await supabaseClient.from("profiles").select("id").eq("user_id",user.id).maybeSingle();
+  if(findError){status.textContent="Neizdevās pārbaudīt profilu: "+findError.message;return;}
+  const query=existing?supabaseClient.from("profiles").update(values).eq("user_id",user.id):supabaseClient.from("profiles").insert(values);
+  const {error}=await query;
+  status.textContent=error?"Profila saglabāšana neizdevās: "+error.message:"Profils veiksmīgi saglabāts! ❤️";
 }
 
 function openAuthForm(mode){
@@ -367,6 +430,7 @@ async function submitAuth(mode){
     alert(mode==="register"
       ?"Pārbaudi savu e-pastu un apstiprini reģistrāciju!"
       :"Veiksmīgi pieslēdzies!");
+    if(mode==="login")openPanel("profile");
 
   }catch(error){
     alert(error.message);
