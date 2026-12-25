@@ -348,7 +348,7 @@ async function submitAuth(mode){
   try{
     let result;
     if(mode==="register"){
-      result=await supabase.auth.signUp({
+      result=await supabaseClient.auth.signUp({
         email,
         password,
         options:{
@@ -356,7 +356,7 @@ async function submitAuth(mode){
         }
       });
     }else{
-      result=await supabase.auth.signInWithPassword({
+      result=await supabaseClient.auth.signInWithPassword({
         email,
         password
       });
@@ -390,6 +390,12 @@ document.getElementById("chatInput").addEventListener("keydown",event=>{if(event
 renderArtworkText();renderRooms();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseClient = window.supabase.createClient(
+  "https://nkfleswuwchywikswrek.supabase.co",
+  "sb_publishable_CbjVdSoEL_WzJ1wILYuHGw_A5u-6SbI"
+);
+</script>
 
 </body>
 </html>
