@@ -163,7 +163,15 @@ lt:{nickname:"Slapyvardis",email:"El. paštas",password:"Slaptažodis",confirmPa
 et:{nickname:"Hüüdnimi",email:"E-post",password:"Parool",confirmPassword:"Korda parooli",birthDate:"Sünnikuupäev",register:"Registreeru",login:"Logi sisse"},
 pl:{nickname:"Pseudonim",email:"E-mail",password:"Hasło",confirmPassword:"Powtórz hasło",birthDate:"Data urodzenia",register:"Zarejestruj się",login:"Zaloguj się"}
 };
-
+const authSwitchText = {
+  lv: {hasAccount:"Jau ir konts?", noAccount:"Nav konta?"},
+  ru: {hasAccount:"Уже есть аккаунт?", noAccount:"Нет аккаунта?"},
+  de: {hasAccount:"Schon ein Konto?", noAccount:"Noch kein Konto?"},
+  en: {hasAccount:"Already have an account?", noAccount:"No account?"},
+  lt: {hasAccount:"Jau turite paskyrą?", noAccount:"Neturite paskyros?"},
+  et: {hasAccount:"Sul on juba konto?", noAccount:"Kontot pole?"},
+  pl: {hasAccount:"Masz już konto?", noAccount:"Nie masz konta?"}
+};
 
 function renderArtworkText(){
 const a=artworkText[siteLanguage]||artworkText.lv;
@@ -280,7 +288,7 @@ function openAuthForm(mode){
         <label>${t.birthDate}</label>
         <input id="authBirthDate" type="date" required>
       `:""}
-      <label>${t.email}</label>
+     
       <input id="authEmail" type="email" placeholder="${t.email}" required>
       <label>${t.password}</label>
       <input id="authPassword" type="password" placeholder="${t.password}" required>
@@ -289,6 +297,12 @@ function openAuthForm(mode){
         <input id="authConfirmPassword" type="password" placeholder="${t.confirmPassword}" required>
       `:""}
       <button class="panel-action" onclick="submitAuth('${mode}')">${title}</button>
+      <p style="text-align:center;margin-top:12px;font-size:13px;">
+${mode==="register"?authSwitchText[siteLanguage].hasAccount:authSwitchText[siteLanguage].noAccount}
+<a href="#" onclick="openAuthForm('${mode==="register"?"login":"register"}');return false;" style="color:#ffd36b;">
+${mode==="register"?t.login:t.register}
+</a>
+</p>
     </div>`;
 }
   
