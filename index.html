@@ -272,6 +272,18 @@ document.getElementById("sendButton").textContent=t.send;
 document.getElementById("leaveButton").textContent=t.leave;
 renderRoomCards();
 }
+const publicRoomIds={
+  general:"5501ee65-8452-4729-9eaf-d63b41b05e66",
+  lgbt:"5ac4ae72-765d-4f5d-bda6-c585792e401e",
+  latvian:"57d6e85a-a969-4699-af67-913b2d3cff9c",
+  german:"12946725-8ad4-40c9-b657-546801962c31",
+  russian:"2e4aac06-2bb7-44a0-b804-30f6e8ed1e90",
+  english:"d164e3ad-a4b2-4f1f-88e3-77454e0fd2fd",
+  lithuanian:"90b9e1cf-52b3-4b55-8161-9c998fba44d1",
+  estonian:"80164847-66ca-4341-95de-0c24b03485ee",
+  polish:"b915c8e8-93b7-4f8b-a64b-5f123335d53f"
+};
+
 let activeRoomName = "";
 let activeRoomMode = "";
 let activeChatUserId = null;
@@ -416,10 +428,12 @@ async function sendChat(){
     try{
       const {data,error}=await supabaseClient.from("chat_messages")
         .insert({
+          room_id:publicRoomIds[activeRoomName],
           room_name:activeRoomName,
           user_id:activeChatUserId,
           nickname,
-          message
+          message,
+          is_anonymous:false
         })
         .select("id,room_name,user_id,nickname,message,created_at")
         .single();
