@@ -73,16 +73,17 @@ h2{color:#ffd36b;text-align:center}
 #panelWindow.profiles-mode .public-profile-card img{background:#351044}
 #panelWindow.profiles-mode .public-profile-card strong{color:#ffe7b0;font-size:15px}
 #panelWindow.profiles-mode .public-profile-card span{color:#f8d9ef}
-#panelWindow.profiles-mode .public-profile-detail{max-width:760px;margin:0 auto;color:#fff4fb;font-size:15px}
-#panelWindow.profiles-mode .public-profile-detail h3{color:#ffd36b!important;font-size:clamp(22px,3vw,30px);margin:18px 0 14px;text-align:center}
-#panelWindow.profiles-mode .public-profile-layout{display:grid;grid-template-columns:minmax(170px,220px) minmax(0,1fr);gap:22px;align-items:start}
-#panelWindow.profiles-mode .public-profile-gallery{display:grid;grid-template-columns:1fr;gap:10px;margin:0}
-#panelWindow.profiles-mode .public-profile-gallery img{width:100%;height:auto;max-height:320px;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(255,211,107,.58);border-radius:16px;box-shadow:0 5px 16px rgba(18,0,32,.2)}
-#panelWindow.profiles-mode .public-profile-info{min-width:0}
-#panelWindow.profiles-mode .public-profile-detail p{padding:10px 13px;margin:0 0 9px;border-radius:12px;background:rgba(255,255,255,.055);line-height:1.55}
-#panelWindow.profiles-mode .public-profile-detail p strong{color:#ffd98a}
+#panelWindow.profiles-mode .public-profile-detail{max-width:790px;margin:0 auto;color:#fff4fb;font-size:15px}
+#panelWindow.profiles-mode .public-profile-detail h3{color:#ffe4a0!important;font-size:clamp(25px,3.2vw,34px);letter-spacing:.2px;margin:4px 0 18px;text-align:left;padding:0 0 12px;border-bottom:1px solid rgba(255,211,107,.34);text-shadow:0 2px 14px rgba(255,190,90,.16)}
+#panelWindow.profiles-mode .public-profile-layout{display:grid;grid-template-columns:minmax(220px,285px) minmax(0,1fr);gap:25px;align-items:start}
+#panelWindow.profiles-mode .public-profile-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
+#panelWindow.profiles-mode .public-profile-gallery img{width:100%;height:auto;max-height:340px;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(255,211,107,.48);border-radius:17px;box-shadow:0 7px 20px rgba(18,0,32,.24)}
+#panelWindow.profiles-mode .public-profile-gallery img:first-child{grid-column:1/-1;max-height:390px;aspect-ratio:4/5}
+#panelWindow.profiles-mode .public-profile-info{min-width:0;padding:2px 0}
+#panelWindow.profiles-mode .public-profile-detail p{padding:11px 14px;margin:0 0 10px;border-left:2px solid rgba(255,211,107,.72);border-radius:0 12px 12px 0;background:linear-gradient(100deg,rgba(255,255,255,.075),rgba(255,255,255,.025));line-height:1.55}
+#panelWindow.profiles-mode .public-profile-detail p strong{color:#ffe0a0;display:block;font-size:12px;letter-spacing:.45px;text-transform:uppercase;margin-bottom:3px}
 #panelWindow.profiles-mode .public-profile-detail .action-button{background:linear-gradient(110deg,#ffd36b,#ff9cba);color:#421044;border:1px solid rgba(255,255,255,.55);box-shadow:0 4px 14px rgba(255,105,180,.15)}
-@media(max-width:600px){#panelWindow.profiles-mode .public-profile-layout{grid-template-columns:1fr;gap:14px}#panelWindow.profiles-mode .public-profile-gallery{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}#panelWindow.profiles-mode .public-profile-gallery img{max-height:210px}#panelWindow.profiles-mode{padding:10px}#panelWindow.profiles-mode .section-box{margin:2vh auto;padding:16px;border-radius:20px}#panelWindow.profiles-mode .public-profile-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}}
+@media(max-width:600px){#panelWindow.profiles-mode .public-profile-layout{grid-template-columns:1fr;gap:16px}#panelWindow.profiles-mode .public-profile-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#panelWindow.profiles-mode .public-profile-gallery img{max-height:210px}#panelWindow.profiles-mode .public-profile-gallery img:first-child{max-height:280px}#panelWindow.profiles-mode{padding:10px}#panelWindow.profiles-mode .section-box{margin:2vh auto;padding:16px;border-radius:20px}#panelWindow.profiles-mode .public-profile-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}}
 .hobby-list{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 10px}
 .hobby-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #e65bc0;border-radius:18px;padding:9px 12px;background:#4b124e;color:#fff;cursor:pointer;font-size:13px;transition:background .15s,border-color .15s,transform .15s}.hobby-chip:active{transform:scale(.97)}.hobby-icon{font-size:19px;line-height:1}
 .hobby-chip.selected{background:linear-gradient(90deg,#ffbd45,#ff6d9d);color:#421044;border-color:#ffd36b;font-weight:bold}
