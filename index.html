@@ -65,6 +65,21 @@ h2{color:#ffd36b;text-align:center}
 .hobby-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #e65bc0;border-radius:18px;padding:9px 12px;background:#4b124e;color:#fff;cursor:pointer;font-size:13px;transition:background .15s,border-color .15s,transform .15s}.hobby-chip:active{transform:scale(.97)}.hobby-icon{font-size:19px;line-height:1}
 .hobby-chip.selected{background:linear-gradient(90deg,#ffbd45,#ff6d9d);color:#421044;border-color:#ffd36b;font-weight:bold}
 .profile-form input[type=radio]{width:auto;margin:0 5px 0 0;accent-color:#e65bc0}
+
+.privacy-option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #8e347f;border-radius:12px;background:#2b1039;color:#ffe7f7!important;line-height:1.4}
+.profile-form .privacy-option input[type=checkbox]{width:18px;height:18px;flex:0 0 18px;margin:1px 0 0;accent-color:#e65bc0}
+.public-profile-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:16px}
+.public-profile-card{padding:12px;border:1px solid #e65bc0;border-radius:16px;background:#4b124e;color:#fff;text-align:left;cursor:pointer;line-height:1.35}
+.public-profile-card img{width:100%;height:190px;object-fit:cover;border-radius:11px;margin-bottom:8px}
+.public-profile-card strong{display:block;color:#ffd36b;font-size:16px}
+.public-profile-card span{display:block;font-size:13px;margin-top:4px}
+.public-profile-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.public-profile-gallery img{width:100%;height:150px;object-fit:cover;border-radius:12px;border:1px solid #e65bc0}
+.public-profile-fields{display:grid;gap:9px;margin:14px 0}
+.public-profile-field{padding:10px 12px;border:1px solid #8e347f;border-radius:11px;background:#2b1039;line-height:1.4}
+.public-profile-field strong{display:block;color:#ffd36b;margin-bottom:3px}
+.public-profile-back{margin:8px 0 12px;padding:9px 14px;border:1px solid #e65bc0;border-radius:18px;background:#4b124e;color:#fff;cursor:pointer}
+
 .photo-choice{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px}
 .photo-choice span{display:flex;align-items:center}
 
@@ -291,6 +306,10 @@ html=`<p>${t.menuText}</p><div class="panel-list">${items.map(([key,icon])=>`<bu
 }else{
 const data={vip:["vip","👑",t.vipText],gifts:["gifts","🎁",t.giftsText],notifications:["notifications","🔔",t.notificationsText],messages:["messages","✉️",t.messagesText],profile:["profile","👤",t.profileText],profiles:["profiles","💗",t.profilesText]};
 const item=data[type];title=item[1]+" "+t[item[0]];html=`<p>${item[2]}</p>`;
+if(type==="profiles"){
+  const v=profileVisibilityI18n[siteLanguage]||profileVisibilityI18n.lv;
+  html=`<div id="publicProfilesHost"><p style="text-align:center">${escapeProfileText(v.profilesLoading)}</p></div>`;
+}
 if(type==="messages")html+=`<div class="panel-list"><button class="panel-action" onclick="registrationNotice()">${t.login}</button></div>`;
 if(type==="profile"){
 const loadingText={lv:"Ielādē profilu...",ru:"Загрузка профиля...",de:"Profil wird geladen...",en:"Loading profile...",lt:"Įkeliamas profilis...",et:"Profiili laadimine...",pl:"Ładowanie profilu..."};
@@ -301,6 +320,7 @@ document.getElementById("panelTitle").textContent=title;
 document.getElementById("panelContent").innerHTML=html;
 document.getElementById("panelWindow").style.display="block";
 if(type==="profile")loadProfileEditor();
+if(type==="profiles")loadPublicProfiles();
 }
 
 const europeanCountries = [
@@ -353,6 +373,17 @@ const hobbyKeys=["travel", "sports", "fitness", "music", "movies", "books", "coo
 const hobbyIcons=["✈️","⚽","💪","🎵","🎬","📚","🍳","🌿","🥾","💃","🎨","📷","🎮","💻","🐾","🚗","🚴","🧘","🤝","🎭"];
 const faithKeys=["christianity", "catholicism", "orthodoxy", "islam", "buddhism", "hinduism", "judaism", "atheism", "agnosticism", "spirituality", "other", "prefer_not_to_say"];
 const profileI18n = {"lv":{"section":"Profila informācija","personal":"Personas dati","nickname":"Segvārds","birth":"Dzimšanas datums","country":"Valsts","city":"Pilsēta","cityFirst":"Vispirms izvēlies valsti","cityHelp":"Pilsētu saraksts mainās atbilstoši izvēlētajai valstij.","gender":"Dzimums","choose":"Izvēlies","woman":"Sieviete","man":"Vīrietis","nonbinary":"Nebinārs","other":"Cits","orientation":"Orientācija","heterosexual":"Heteroseksuāla","gay":"Gejs / lesbiete","bisexual":"Biseksuāla","pansexual":"Panseksuāla","zodiac":"Horoskops","hobbies":"Hobiji un intereses","hobbyHelp":"Vari izvēlēties līdz 10 interesēm.","faith":"Ticība un pārliecība (neobligāti)","faithHelp":"Šo lauku vari atstāt tukšu.","faiths":["Kristietība","Katoļticība","Pareizticība","Islāms","Budisms","Hinduisms","Jūdaisms","Ateisms","Agnosticisms","Garīgums","Cita","Nevēlos norādīt"],"bio":"Par mani","mainPhoto":"Galvenā fotogrāfija","extraPhotos":"Papildu fotogrāfijas (līdz 5)","photoHelp":"Kopā līdz 6 fotogrāfijām. Izvēlies, kura būs galvenā.","save":"Saglabāt profilu","saved":"Profils veiksmīgi saglabāts! ❤️","saving":"Saglabā...","ageError":"Profilu var izveidot tikai no 18 gadu vecuma.","photoError":"Pievieno galveno fotogrāfiju.","maxPhotos":"Papildu fotogrāfijas nedrīkst būt vairāk par 5.","sizeError":"Katras fotogrāfijas maksimālais izmērs ir 8 MB.","noLogin":"Vispirms pieslēdzies savam kontam.","signIn":"Lai izveidotu profilu, vispirms pieslēdzies.","signUp":"Reģistrēties","logIn":"Pieteikties","zodiacNames":["Auns","Vērsis","Dvīņi","Vēzis","Lauva","Jaunava","Svari","Skorpions","Strēlnieks","Mežāzis","Ūdensvīrs","Zivis"],"hobbiesList":["Ceļošana","Sports","Fitness","Mūzika","Filmas","Grāmatas","Ēst gatavošana","Daba","Pārgājieni","Dejas","Māksla","Fotografēšana","Spēles","Tehnoloģijas","Dzīvnieki","Auto","Velosipēdi","Meditācija","Brīvprātīgais darbs","Teātris"]},"ru":{"section":"Информация профиля","personal":"Личные данные","nickname":"Псевдоним","birth":"Дата рождения","country":"Страна","city":"Город","cityFirst":"Сначала выбери страну","cityHelp":"Список городов зависит от выбранной страны.","gender":"Пол","choose":"Выбери","woman":"Женщина","man":"Мужчина","nonbinary":"Небинарный","other":"Другое","orientation":"Ориентация","heterosexual":"Гетеросексуальная","gay":"Гей / лесбиянка","bisexual":"Бисексуальная","pansexual":"Пансексуальная","zodiac":"Знак зодиака","hobbies":"Хобби и интересы","hobbyHelp":"Можно выбрать до 10 интересов.","faith":"Вера и убеждения (необязательно)","faithHelp":"Это поле можно оставить пустым.","faiths":["Христианство","Католицизм","Православие","Ислам","Буддизм","Индуизм","Иудаизм","Атеизм","Агностицизм","Духовность","Другое","Не хочу указывать"],"bio":"О себе","mainPhoto":"Главная фотография","extraPhotos":"Дополнительные фотографии (до 5)","photoHelp":"Всего до 6 фотографий. Выбери главную.","save":"Сохранить профиль","saved":"Профиль успешно сохранён! ❤️","saving":"Сохранение...","ageError":"Создать профиль можно только с 18 лет.","photoError":"Добавь главную фотографию.","maxPhotos":"Дополнительных фотографий должно быть не больше 5.","sizeError":"Максимальный размер каждой фотографии — 8 МБ.","noLogin":"Сначала войди в аккаунт.","signIn":"Чтобы создать профиль, сначала войди в аккаунт.","signUp":"Регистрация","logIn":"Войти","zodiacNames":["Овен","Телец","Близнецы","Рак","Лев","Дева","Весы","Скорпион","Стрелец","Козерог","Водолей","Рыбы"],"hobbiesList":["Путешествия","Спорт","Фитнес","Музыка","Фильмы","Книги","Кулинария","Природа","Походы","Танцы","Искусство","Фотография","Игры","Технологии","Животные","Автомобили","Велосипед","Медитация","Волонтёрство","Театр"]},"de":{"section":"Profilinformationen","personal":"Persönliche Daten","nickname":"Spitzname","birth":"Geburtsdatum","country":"Land","city":"Stadt","cityFirst":"Wähle zuerst ein Land","cityHelp":"Die Städteliste richtet sich nach dem ausgewählten Land.","gender":"Geschlecht","choose":"Auswählen","woman":"Frau","man":"Mann","nonbinary":"Nichtbinär","other":"Andere","orientation":"Orientierung","heterosexual":"Heterosexuell","gay":"Schwul / lesbisch","bisexual":"Bisexuell","pansexual":"Pansexuell","zodiac":"Sternzeichen","hobbies":"Hobbys und Interessen","hobbyHelp":"Du kannst bis zu 10 Interessen auswählen.","faith":"Glaube und Weltanschauung (optional)","faithHelp":"Dieses Feld kann leer bleiben.","faiths":["Christentum","Katholizismus","Orthodoxie","Islam","Buddhismus","Hinduismus","Judentum","Atheismus","Agnostizismus","Spiritualität","Andere","Keine Angabe"],"bio":"Über mich","mainPhoto":"Hauptfoto","extraPhotos":"Weitere Fotos (bis zu 5)","photoHelp":"Insgesamt bis zu 6 Fotos. Wähle dein Hauptfoto.","save":"Profil speichern","saved":"Profil erfolgreich gespeichert! ❤️","saving":"Speichern...","ageError":"Ein Profil kann erst ab 18 Jahren erstellt werden.","photoError":"Bitte füge ein Hauptfoto hinzu.","maxPhotos":"Es sind höchstens 5 zusätzliche Fotos erlaubt.","sizeError":"Jedes Foto darf maximal 8 MB groß sein.","noLogin":"Bitte melde dich zuerst an.","signIn":"Um ein Profil zu erstellen, melde dich bitte zuerst an.","signUp":"Registrieren","logIn":"Anmelden","zodiacNames":["Widder","Stier","Zwillinge","Krebs","Löwe","Jungfrau","Waage","Skorpion","Schütze","Steinbock","Wassermann","Fische"],"hobbiesList":["Reisen","Sport","Fitness","Musik","Filme","Bücher","Kochen","Natur","Wandern","Tanzen","Kunst","Fotografie","Spiele","Technologie","Tiere","Autos","Radfahren","Meditation","Ehrenamt","Theater"]},"en":{"section":"Profile information","personal":"Personal details","nickname":"Nickname","birth":"Date of birth","country":"Country","city":"City","cityFirst":"Choose a country first","cityHelp":"The city list changes based on the selected country.","gender":"Gender","choose":"Choose","woman":"Woman","man":"Man","nonbinary":"Non-binary","other":"Other","orientation":"Orientation","heterosexual":"Heterosexual","gay":"Gay / lesbian","bisexual":"Bisexual","pansexual":"Pansexual","zodiac":"Zodiac sign","hobbies":"Hobbies and interests","hobbyHelp":"Choose up to 10 interests.","faith":"Faith and beliefs (optional)","faithHelp":"You can leave this field blank.","faiths":["Christianity","Catholicism","Orthodoxy","Islam","Buddhism","Hinduism","Judaism","Atheism","Agnosticism","Spirituality","Other","Prefer not to say"],"bio":"About me","mainPhoto":"Main photo","extraPhotos":"Additional photos (up to 5)","photoHelp":"Up to 6 photos in total. Choose your main photo.","save":"Save profile","saved":"Profile saved successfully! ❤️","saving":"Saving...","ageError":"Profiles are available to people aged 18 and over.","photoError":"Please add a main photo.","maxPhotos":"You can add no more than 5 additional photos.","sizeError":"Each photo must be 8 MB or smaller.","noLogin":"Please log in to your account first.","signIn":"Please log in before creating your profile.","signUp":"Register","logIn":"Log in","zodiacNames":["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"],"hobbiesList":["Travel","Sports","Fitness","Music","Movies","Books","Cooking","Nature","Hiking","Dancing","Art","Photography","Gaming","Technology","Animals","Cars","Cycling","Meditation","Volunteering","Theatre"]},"lt":{"section":"Profilio informacija","personal":"Asmens duomenys","nickname":"Slapyvardis","birth":"Gimimo data","country":"Šalis","city":"Miestas","cityFirst":"Pirmiausia pasirinkite šalį","cityHelp":"Miestų sąrašas priklauso nuo pasirinktos šalies.","gender":"Lytis","choose":"Pasirinkite","woman":"Moteris","man":"Vyras","nonbinary":"Nebinarinė","other":"Kita","orientation":"Orientacija","heterosexual":"Heteroseksuali","gay":"Gėjus / lesbietė","bisexual":"Biseksuali","pansexual":"Panseksuali","zodiac":"Zodiako ženklas","hobbies":"Pomėgiai ir interesai","hobbyHelp":"Galite pasirinkti iki 10 interesų.","faith":"Tikėjimas ir įsitikinimai (nebūtina)","faithHelp":"Šį lauką galite palikti tuščią.","faiths":["Krikščionybė","Katalikybė","Stačiatikybė","Islamas","Budizmas","Hinduizmas","J judaizmas","Ateizmas","Agnosticizmas","Dvasingumas","Kita","Nenoriu nurodyti"],"bio":"Apie mane","mainPhoto":"Pagrindinė nuotrauka","extraPhotos":"Papildomos nuotraukos (iki 5)","photoHelp":"Iš viso iki 6 nuotraukų. Pasirinkite pagrindinę.","save":"Išsaugoti profilį","saved":"Profilis sėkmingai išsaugotas! ❤️","saving":"Išsaugoma...","ageError":"Profilį galima sukurti tik nuo 18 metų.","photoError":"Pridėkite pagrindinę nuotrauką.","maxPhotos":"Galima pridėti ne daugiau kaip 5 papildomas nuotraukas.","sizeError":"Kiekviena nuotrauka gali būti ne didesnė kaip 8 MB.","noLogin":"Pirmiausia prisijunkite prie paskyros.","signIn":"Norėdami sukurti profilį, pirmiausia prisijunkite.","signUp":"Registruotis","logIn":"Prisijungti","zodiacNames":["Avinas","Jautis","Dvyniai","Vėžys","Liūtas","Mergelė","Svarstyklės","Skorpionas","Šaulys","Ožiaragis","Vandenis","Žuvys"],"hobbiesList":["Kelionės","Sportas","Fitnesas","Muzika","Filmai","Knygos","Maisto gaminimas","Gamta","Žygiai","Šokiai","Menas","Fotografija","Žaidimai","Technologijos","Gyvūnai","Automobiliai","Dviračiai","Meditacija","Savanorystė","Teatras"]},"et":{"section":"Profiili teave","personal":"Isikuandmed","nickname":"Hüüdnimi","birth":"Sünnikuupäev","country":"Riik","city":"Linn","cityFirst":"Vali kõigepealt riik","cityHelp":"Linnade loend sõltub valitud riigist.","gender":"Sugu","choose":"Vali","woman":"Naine","man":"Mees","nonbinary":"Mittebinaarne","other":"Muu","orientation":"Orientatsioon","heterosexual":"Heteroseksuaalne","gay":"Gei / lesbi","bisexual":"Biseksuaalne","pansexual":"Panseksuaalne","zodiac":"Tähtkuju","hobbies":"Hobid ja huvid","hobbyHelp":"Valida saab kuni 10 huvi.","faith":"Usk ja veendumused (valikuline)","faithHelp":"Selle välja võib tühjaks jätta.","faiths":["Kristlus","Katoliiklus","Õigeusk","Islam","Budism","Hinduism","Judaism","Ateism","Agnostitsism","Vaimsus","Muu","Ei soovi märkida"],"bio":"Minust","mainPhoto":"Põhifoto","extraPhotos":"Lisafotod (kuni 5)","photoHelp":"Kokku kuni 6 fotot. Vali põhifoto.","save":"Salvesta profiil","saved":"Profiil on edukalt salvestatud! ❤️","saving":"Salvestamine...","ageError":"Profiili saab luua alates 18. eluaastast.","photoError":"Palun lisa põhifoto.","maxPhotos":"Lisafotosid võib olla kuni 5.","sizeError":"Iga foto maksimaalne suurus on 8 MB.","noLogin":"Logi kõigepealt oma kontole sisse.","signIn":"Profiili loomiseks logi kõigepealt sisse.","signUp":"Registreeru","logIn":"Logi sisse","zodiacNames":["Jäär","Sõnn","Kaksikud","Vähk","Lõvi","Neitsi","Kaalud","Skorpion","Ambur","Kaljukits","Veevalaja","Kalad"],"hobbiesList":["Reisimine","Sport","Fitness","Muusika","Filmid","Raamatud","Kokandus","Loodus","Matkamine","Tantsimine","Kunst","Fotograafia","Mängud","Tehnoloogia","Loomad","Autod","Jalgrattasõit","Meditatsioon","Vabatahtlik töö","Teater"]},"pl":{"section":"Informacje o profilu","personal":"Dane osobowe","nickname":"Pseudonim","birth":"Data urodzenia","country":"Kraj","city":"Miasto","cityFirst":"Najpierw wybierz kraj","cityHelp":"Lista miast zależy od wybranego kraju.","gender":"Płeć","choose":"Wybierz","woman":"Kobieta","man":"Mężczyzna","nonbinary":"Osoba niebinarna","other":"Inna","orientation":"Orientacja","heterosexual":"Heteroseksualna","gay":"Gej / lesbijka","bisexual":"Biseksualna","pansexual":"Panseksualna","zodiac":"Znak zodiaku","hobbies":"Zainteresowania i hobby","hobbyHelp":"Możesz wybrać maksymalnie 10 zainteresowań.","faith":"Wiara i przekonania (opcjonalnie)","faithHelp":"To pole możesz pozostawić puste.","faiths":["Chrześcijaństwo","Katolicyzm","Prawosławie","Islam","Buddyzm","Hinduizm","Judaizm","Ateizm","Agnostycyzm","Duchowość","Inna","Wolę nie podawać"],"bio":"O mnie","mainPhoto":"Główne zdjęcie","extraPhotos":"Dodatkowe zdjęcia (maks. 5)","photoHelp":"Łącznie maksymalnie 6 zdjęć. Wybierz główne zdjęcie.","save":"Zapisz profil","saved":"Profil został zapisany! ❤️","saving":"Zapisywanie...","ageError":"Profil można utworzyć tylko po ukończeniu 18 lat.","photoError":"Dodaj główne zdjęcie.","maxPhotos":"Możesz dodać maksymalnie 5 dodatkowych zdjęć.","sizeError":"Maksymalny rozmiar każdego zdjęcia to 8 MB.","noLogin":"Najpierw zaloguj się na swoje konto.","signIn":"Aby utworzyć profil, najpierw się zaloguj.","signUp":"Zarejestruj się","logIn":"Zaloguj się","zodiacNames":["Baran","Byk","Bliźnięta","Rak","Lew","Panna","Waga","Skorpion","Strzelec","Koziorożec","Wodnik","Ryby"],"hobbiesList":["Podróże","Sport","Fitness","Muzyka","Filmy","Książki","Gotowanie","Natura","Wędrówki","Taniec","Sztuka","Fotografia","Gry","Technologia","Zwierzęta","Samochody","Jazda na rowerze","Medytacja","Wolontariat","Teatr"]}};
+
+
+const profileVisibilityI18n = {
+  lv:{showOrientation:"Rādīt manu orientāciju profilā",showFaith:"Rādīt manu ticību un pārliecību profilā",privacyHint:"Šie iestatījumi pēc noklusējuma ir izslēgti. Tu vari tos mainīt jebkurā laikā.",profilesTitle:"Ieteiktie profili",profilesLoading:"Ielādē profilus...",profilesEmpty:"Pašlaik nav pieejamu profilu.",profilesError:"Neizdevās ielādēt profilus: ",back:"← Atpakaļ pie profiliem",age:"Vecums",gender:"Dzimums",orientation:"Orientācija",faith:"Ticība un pārliecība",zodiac:"Horoskops",interests:"Hobiji un intereses",location:"Atrašanās vieta",about:"Par mani",photos:"Fotogrāfijas",years:"gadi"},
+  ru:{showOrientation:"Показывать мою ориентацию в профиле",showFaith:"Показывать мою веру и убеждения в профиле",privacyHint:"Эти настройки по умолчанию выключены. Их можно изменить в любое время.",profilesTitle:"Рекомендуемые профили",profilesLoading:"Загрузка профилей...",profilesEmpty:"Сейчас нет доступных профилей.",profilesError:"Не удалось загрузить профили: ",back:"← Назад к профилям",age:"Возраст",gender:"Пол",orientation:"Ориентация",faith:"Вера и убеждения",zodiac:"Знак зодиака",interests:"Хобби и интересы",location:"Местоположение",about:"О себе",photos:"Фотографии",years:"лет"},
+  de:{showOrientation:"Meine Orientierung im Profil anzeigen",showFaith:"Meinen Glauben und meine Überzeugungen im Profil anzeigen",privacyHint:"Diese Einstellungen sind standardmäßig deaktiviert und können jederzeit geändert werden.",profilesTitle:"Empfohlene Profile",profilesLoading:"Profile werden geladen...",profilesEmpty:"Zurzeit sind keine Profile verfügbar.",profilesError:"Profile konnten nicht geladen werden: ",back:"← Zurück zu den Profilen",age:"Alter",gender:"Geschlecht",orientation:"Orientierung",faith:"Glaube und Überzeugungen",zodiac:"Sternzeichen",interests:"Hobbys und Interessen",location:"Ort",about:"Über mich",photos:"Fotos",years:"Jahre"},
+  en:{showOrientation:"Show my orientation on my profile",showFaith:"Show my faith and beliefs on my profile",privacyHint:"These settings are off by default. You can change them at any time.",profilesTitle:"Suggested profiles",profilesLoading:"Loading profiles...",profilesEmpty:"There are no profiles available right now.",profilesError:"Could not load profiles: ",back:"← Back to profiles",age:"Age",gender:"Gender",orientation:"Orientation",faith:"Faith and beliefs",zodiac:"Zodiac sign",interests:"Hobbies and interests",location:"Location",about:"About me",photos:"Photos",years:"years"},
+  lt:{showOrientation:"Rodyti mano orientaciją profilyje",showFaith:"Rodyti mano tikėjimą ir įsitikinimus profilyje",privacyHint:"Šie nustatymai pagal numatytuosius nustatymus išjungti. Juos galite bet kada pakeisti.",profilesTitle:"Rekomenduojami profiliai",profilesLoading:"Įkeliami profiliai...",profilesEmpty:"Šiuo metu profilių nėra.",profilesError:"Nepavyko įkelti profilių: ",back:"← Grįžti į profilius",age:"Amžius",gender:"Lytis",orientation:"Orientacija",faith:"Tikėjimas ir įsitikinimai",zodiac:"Zodiako ženklas",interests:"Pomėgiai ir interesai",location:"Vieta",about:"Apie mane",photos:"Nuotraukos",years:"metai"},
+  et:{showOrientation:"Näita minu orientatsiooni profiilil",showFaith:"Näita minu usku ja veendumusi profiilil",privacyHint:"Need seaded on vaikimisi välja lülitatud. Saad neid igal ajal muuta.",profilesTitle:"Soovitatud profiilid",profilesLoading:"Profiile laaditakse...",profilesEmpty:"Praegu pole profiile saadaval.",profilesError:"Profiilide laadimine ebaõnnestus: ",back:"← Tagasi profiilide juurde",age:"Vanus",gender:"Sugu",orientation:"Orientatsioon",faith:"Usk ja veendumused",zodiac:"Tähtkuju",interests:"Hobid ja huvid",location:"Asukoht",about:"Minust",photos:"Fotod",years:"aastat"},
+  pl:{showOrientation:"Pokaż moją orientację w profilu",showFaith:"Pokaż moją wiarę i przekonania w profilu",privacyHint:"Te ustawienia są domyślnie wyłączone. Możesz je zmienić w dowolnym momencie.",profilesTitle:"Polecane profile",profilesLoading:"Ładowanie profili...",profilesEmpty:"Obecnie brak dostępnych profili.",profilesError:"Nie udało się załadować profili: ",back:"← Wróć do profili",age:"Wiek",gender:"Płeć",orientation:"Orientacja",faith:"Wiara i przekonania",zodiac:"Znak zodiaku",interests:"Zainteresowania i hobby",location:"Lokalizacja",about:"O mnie",photos:"Zdjęcia",years:"lat"}
+};
 
 let profilePhotoRows = [];
 let selectedHobbies = [];
@@ -410,7 +441,7 @@ async function loadProfileEditor(){
     return;
   }
   const {data:profile,error}=await supabaseClient.from("profiles")
-    .select("nickname,birth_date,bio,city,country_code,gender,orientation,main_photo,zodiac_sign,hobbies,hobby_other,preferred_language,faith")
+    .select("nickname,birth_date,bio,city,country_code,gender,orientation,main_photo,zodiac_sign,hobbies,hobby_other,preferred_language,faith,show_orientation,show_faith")
     .eq("user_id",user.id).maybeSingle();
   if(error){
     host.innerHTML=`<div class="profile-status">${escapeProfileText(error.message)}</div>`;
@@ -458,6 +489,8 @@ async function loadProfileEditor(){
       <select id="profileGender"><option value="">${t.choose}</option>${genderOptions.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select>
       <label for="profileOrientation">${t.orientation}</label>
       <select id="profileOrientation"><option value="">${t.choose}</option>${orientationOptions.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select>
+      <label class="privacy-option"><input id="profileShowOrientation" type="checkbox" ${p.show_orientation===true?"checked":""}><span>${(profileVisibilityI18n[siteLanguage]||profileVisibilityI18n.lv).showOrientation}</span></label>
+      <div class="profile-help">${(profileVisibilityI18n[siteLanguage]||profileVisibilityI18n.lv).privacyHint}</div>
       <h3>${t.hobbies}</h3>
       <div class="profile-help">${t.hobbyHelp}</div>
       <div class="hobby-list">${hobbyButtons}</div>
@@ -466,6 +499,8 @@ async function loadProfileEditor(){
       <h3>${t.faith}</h3>
       <div class="profile-help">${t.faithHelp}</div>
       <select id="profileFaith"><option value="">${t.choose}</option>${faithOptions}</select>
+      <label class="privacy-option"><input id="profileShowFaith" type="checkbox" ${p.show_faith===true?"checked":""}><span>${(profileVisibilityI18n[siteLanguage]||profileVisibilityI18n.lv).showFaith}</span></label>
+      <div class="profile-help">${(profileVisibilityI18n[siteLanguage]||profileVisibilityI18n.lv).privacyHint}</div>
       <h3>${t.bio}</h3>
       <textarea id="profileBio" maxlength="1000">${escapeProfileText(p.bio||"")}</textarea>
       <h3>${t.mainPhoto} / ${t.extraPhotos}</h3>
@@ -568,6 +603,8 @@ async function saveProfile(event){
       hobbies:selectedHobbies,
       hobby_other:document.getElementById("profileHobbyOther").value.trim(),
       faith:document.getElementById("profileFaith").value||null,
+      show_orientation:document.getElementById("profileShowOrientation").checked,
+      show_faith:document.getElementById("profileShowFaith").checked,
       preferred_language:siteLanguage,
       bio:document.getElementById("profileBio").value.trim(),
       main_photo:mainPhotoUrl
@@ -604,6 +641,120 @@ async function saveProfile(event){
     status.textContent=(siteLanguage==="ru"?"Не удалось сохранить: ":siteLanguage==="de"?"Speichern fehlgeschlagen: ":siteLanguage==="en"?"Could not save: ":siteLanguage==="lt"?"Nepavyko išsaugoti: ":siteLanguage==="et"?"Salvestamine ebaõnnestus: ":siteLanguage==="pl"?"Nie udało się zapisać: ":"Neizdevās saglabāt: ")+(error.message||"");
   }
 }
+
+
+function publicText(){return profileVisibilityI18n[siteLanguage]||profileVisibilityI18n.lv;}
+function publicSafeImage(url){
+  const value=String(url||"");
+  return /^https?:\/\//i.test(value)?value:"";
+}
+function publicCountryLabel(code){
+  const name=countryNameFromCode(code);
+  if(!name)return "";
+  try{return new Intl.DisplayNames([siteLanguage],{type:"region"}).of(code)||name;}catch(e){return name;}
+}
+function publicGenderLabel(value){
+  const t=PT();const map={woman:t.woman,man:t.man,nonbinary:t.nonbinary,other:t.other};
+  return map[value]||"";
+}
+function publicOrientationLabel(value){
+  const t=PT();const map={heterosexual:t.heterosexual,gay:t.gay,bisexual:t.bisexual,pansexual:t.pansexual,other:t.other};
+  return map[value]||"";
+}
+function publicFaithLabel(value){
+  if(!value||value==="prefer_not_to_say")return "";
+  const index=faithKeys.indexOf(value);
+  return index>=0?PT().faiths[index]:"";
+}
+function publicHobbyLabels(values){
+  if(!Array.isArray(values))return [];
+  const t=PT();
+  return values.map(value=>{const i=hobbyKeys.indexOf(value);return i>=0?`${hobbyIcons[i]} ${t.hobbiesList[i]}`:"";}).filter(Boolean);
+}
+function publicField(label,value){
+  if(value===null||value===undefined||String(value).trim()==="")return "";
+  return `<div class="public-profile-field"><strong>${escapeProfileText(label)}</strong><span>${escapeProfileText(value)}</span></div>`;
+}
+let cachedPublicProfiles=[];
+async function loadPublicProfiles(){
+  const host=document.getElementById("publicProfilesHost");
+  if(!host)return;
+  const v=publicText();
+  host.innerHTML=`<p style="text-align:center">${escapeProfileText(v.profilesLoading)}</p>`;
+  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+  if(authError||!user){
+    const t=PT();
+    host.innerHTML=`<p style="text-align:center">${escapeProfileText(t.signIn)}</p><div class="panel-list"><button class="panel-action" onclick="openAuthForm('register')">${escapeProfileText(t.signUp)}</button><button class="panel-action" onclick="openAuthForm('login')">${escapeProfileText(t.logIn)}</button></div>`;
+    return;
+  }
+  const {data,error}=await supabaseClient.from("profiles_public")
+    .select("user_id,nickname,age,city,country_code,gender,orientation,zodiac_sign,hobbies,hobby_other,bio,main_photo,faith,photos")
+    .neq("user_id",user.id)
+    .order("nickname",{ascending:true})
+    .limit(40);
+  if(error){
+    host.innerHTML=`<div class="profile-status">${escapeProfileText(v.profilesError+error.message)}</div>`;
+    return;
+  }
+  cachedPublicProfiles=data||[];
+  if(!cachedPublicProfiles.length){
+    host.innerHTML=`<p style="text-align:center">${escapeProfileText(v.profilesEmpty)}</p>`;
+    return;
+  }
+  host.innerHTML=`<div class="public-profile-list" id="publicProfileCards"></div>`;
+  const cards=host.querySelector("#publicProfileCards");
+  cachedPublicProfiles.forEach(profile=>{
+    const button=document.createElement("button");
+    button.type="button";button.className="public-profile-card";
+    const image=publicSafeImage(profile.main_photo);
+    const location=[profile.city,publicCountryLabel(profile.country_code)].filter(Boolean).join(", ");
+    button.innerHTML=`${image?`<img src="${escapeProfileText(image)}" alt="">`:""}<strong>${escapeProfileText(profile.nickname||"")}${profile.age?`, ${Number(profile.age)}`:""}</strong><span>${escapeProfileText(location)}</span>`;
+    button.addEventListener("click",()=>showPublicProfile(profile.user_id));
+    cards.appendChild(button);
+  });
+}
+function showPublicProfile(userId){
+  const host=document.getElementById("publicProfilesHost");
+  if(!host)return;
+  const p=cachedPublicProfiles.find(item=>item.user_id===userId);
+  if(!p)return;
+  const v=publicText();
+  const t=PT();
+  const location=[p.city,publicCountryLabel(p.country_code)].filter(Boolean).join(", ");
+  const fields=[
+    publicField(v.age,p.age?`${p.age} ${v.years}`:""),
+    publicField(v.gender,publicGenderLabel(p.gender)),
+    publicField(v.orientation,publicOrientationLabel(p.orientation)),
+    publicField(v.faith,publicFaithLabel(p.faith)),
+    publicField(v.zodiac,p.zodiac_sign),
+    publicField(v.location,location),
+    publicField(v.interests,[...publicHobbyLabels(p.hobbies),p.hobby_other].filter(Boolean).join(", ")),
+    publicField(v.about,p.bio)
+  ].filter(Boolean).join("");
+  const photoUrls=Array.isArray(p.photos)?p.photos:[];
+  const uniquePhotos=[...new Set([p.main_photo,...photoUrls].map(publicSafeImage).filter(Boolean))];
+  host.innerHTML=`<button type="button" class="public-profile-back" id="publicProfileBack">${escapeProfileText(v.back)}</button>
+    <h3 style="color:#ffd36b;text-align:center">${escapeProfileText(p.nickname||"")}${p.age?`, ${Number(p.age)}`:""}</h3>
+    ${uniquePhotos.length?`<div class="public-profile-gallery">${uniquePhotos.map(url=>`<img src="${escapeProfileText(url)}" alt="${escapeProfileText(v.photos)}">`).join("")}</div>`:""}
+    <div class="public-profile-fields">${fields}</div>`;
+  host.querySelector("#publicProfileBack").addEventListener("click",renderCachedPublicProfiles);
+}
+function renderCachedPublicProfiles(){
+  const host=document.getElementById("publicProfilesHost");
+  if(!host)return;
+  const v=publicText();
+  if(!cachedPublicProfiles.length){host.innerHTML=`<p style="text-align:center">${escapeProfileText(v.profilesEmpty)}</p>`;return;}
+  host.innerHTML=`<div class="public-profile-list" id="publicProfileCards"></div>`;
+  const cards=host.querySelector("#publicProfileCards");
+  cachedPublicProfiles.forEach(profile=>{
+    const button=document.createElement("button");button.type="button";button.className="public-profile-card";
+    const image=publicSafeImage(profile.main_photo);
+    const location=[profile.city,publicCountryLabel(profile.country_code)].filter(Boolean).join(", ");
+    button.innerHTML=`${image?`<img src="${escapeProfileText(image)}" alt="">`:""}<strong>${escapeProfileText(profile.nickname||"")}${profile.age?`, ${Number(profile.age)}`:""}</strong><span>${escapeProfileText(location)}</span>`;
+    button.addEventListener("click",()=>showPublicProfile(profile.user_id));cards.appendChild(button);
+  });
+}
+
 
 const authAlerts={"lv":["Aizpildi visus obligātos laukus!","Paroles nesakrīt!","Reģistrācija pieejama tikai no 18 gadiem!","Pārbaudi savu e-pastu un apstiprini reģistrāciju!","Veiksmīgi pieslēdzies!"],"ru":["Заполни все обязательные поля!","Пароли не совпадают!","Регистрация доступна только с 18 лет!","Проверь почту и подтверди регистрацию!","Вход выполнен успешно!"],"de":["Bitte fülle alle Pflichtfelder aus!","Die Passwörter stimmen nicht überein!","Die Registrierung ist erst ab 18 Jahren möglich!","Bitte prüfe deine E-Mails und bestätige die Registrierung!","Du hast dich erfolgreich angemeldet!"],"en":["Please complete all required fields!","The passwords do not match!","Registration is available only from age 18!","Check your email and confirm your registration!","You have logged in successfully!"],"lt":["Užpildykite visus privalomus laukus!","Slaptažodžiai nesutampa!","Registruotis galima tik nuo 18 metų!","Patikrinkite el. paštą ir patvirtinkite registraciją!","Sėkmingai prisijungėte!"],"et":["Täida kõik kohustuslikud väljad!","Paroolid ei ühti!","Registreeruda saab alates 18. eluaastast!","Kontrolli e-posti ja kinnita registreerimine!","Oled edukalt sisse loginud!"],"pl":["Wypełnij wszystkie wymagane pola!","Hasła nie są zgodne!","Rejestracja jest dostępna od 18. roku życia!","Sprawdź e-mail i potwierdź rejestrację!","Zalogowano pomyślnie!"]};
 
