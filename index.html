@@ -361,11 +361,11 @@ async function loadProfileEditor(){
     return;
   }
   const {data:profile,error}=await supabaseClient.from("profiles")
-    .select("nickname,birth_date,bio,city,countries,gender,orientation,main_photo")
+    .select("nickname,birth_date,bio,city,country,gender,orientation,main_photo")
     .eq("user_id",user.id).maybeSingle();
   if(error){host.innerHTML=`<div class="profile-status">Neizdevās ielādēt profilu: ${escapeProfileText(error.message)}</div>`;return;}
   const p=profile||{};
-  const country=Array.isArray(p.countries)?(p.countries[0]||""):(p.countries||"");
+  const country=p.country||"";
   const {data:photos}=await supabaseClient.from("profile_photos")
     .select("photo_url,is_main,position").eq("user_id",user.id).order("position",{ascending:true});
   profilePhotoRows=photos||[];
@@ -496,7 +496,7 @@ async function saveProfile(event){
       user_id:user.id,
       nickname:document.getElementById("profileNickname").value.trim(),
       birth_date:birthDate,
-      countries:[country],
+      country:country,
       city:document.getElementById("profileCity").value.trim(),
       gender:document.getElementById("profileGender").value,
       orientation:document.getElementById("profileOrientation").value,
