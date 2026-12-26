@@ -63,6 +63,23 @@ h2{color:#ffd36b;text-align:center}
 .profile-visibility{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid #8e347f;border-radius:10px;background:#2b1039;color:#ffe7f7;font-size:13px;line-height:1.4}.profile-visibility input{width:auto;flex:0 0 auto;margin:2px 0 0;accent-color:#e65bc0}
 .profile-form h3{color:#ffd36b;margin:14px 0 2px;padding-bottom:6px;border-bottom:1px solid #8e347f}
 .public-profile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:16px}.public-profile-card{overflow:hidden;border:1px solid #b943a2;border-radius:15px;background:#2b1039;color:#fff;text-align:left;cursor:pointer;padding:0}.public-profile-card img{display:block;width:100%;height:175px;object-fit:cover;background:#190022}.public-profile-card strong,.public-profile-card span{display:block;padding:7px 10px;line-height:1.3}.public-profile-card span{font-size:12px;color:#f5cde9;padding-top:0}.public-profile-detail{line-height:1.5}.public-profile-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:8px;margin:12px 0}.public-profile-gallery img{width:100%;height:145px;object-fit:cover;border-radius:12px;border:1px solid #e65bc0}.public-profile-detail p{text-align:left;margin:8px 0}.public-profile-detail .profile-help{margin:8px 0}
+/* Love Together: elegant public-profile window, matching the original violet, pink and gold identity. */
+#panelWindow.profiles-mode{background:rgba(38,10,54,.72);backdrop-filter:blur(5px)}
+#panelWindow.profiles-mode .section-box{max-width:860px;margin:3vh auto;padding:clamp(18px,3vw,30px);border:1px solid rgba(255,211,107,.72);border-radius:26px;background:linear-gradient(145deg,rgba(74,24,91,.98),rgba(39,9,59,.98) 58%,rgba(83,22,82,.98));box-shadow:0 18px 60px rgba(18,0,32,.38),0 0 24px rgba(255,105,180,.12)}
+#panelWindow.profiles-mode #panelTitle{color:#ffe3a0;text-shadow:0 2px 12px rgba(255,190,90,.18);margin:2px 0 20px}
+#panelWindow.profiles-mode .section-close{background:linear-gradient(120deg,#ffd36b,#ff9cba);color:#421044;border:1px solid rgba(255,255,255,.55);box-shadow:0 3px 12px rgba(255,105,180,.18)}
+#panelWindow.profiles-mode .public-profile-card{border:1px solid rgba(255,211,107,.5);border-radius:18px;background:linear-gradient(155deg,#54205f,#351044);box-shadow:0 7px 20px rgba(16,0,30,.18);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+#panelWindow.profiles-mode .public-profile-card:hover{transform:translateY(-3px);border-color:#ffd36b;box-shadow:0 10px 24px rgba(16,0,30,.25)}
+#panelWindow.profiles-mode .public-profile-card img{background:#351044}
+#panelWindow.profiles-mode .public-profile-card strong{color:#ffe7b0;font-size:15px}
+#panelWindow.profiles-mode .public-profile-card span{color:#f8d9ef}
+#panelWindow.profiles-mode .public-profile-detail{max-width:760px;margin:0 auto;color:#fff4fb;font-size:15px}
+#panelWindow.profiles-mode .public-profile-detail h3{color:#ffd36b!important;font-size:clamp(22px,3vw,30px);margin:18px 0 14px;text-align:center}
+#panelWindow.profiles-mode .public-profile-gallery img{height:clamp(150px,22vw,230px);border:1px solid rgba(255,211,107,.58);border-radius:16px;box-shadow:0 5px 16px rgba(18,0,32,.2)}
+#panelWindow.profiles-mode .public-profile-detail p{padding:10px 13px;border-radius:12px;background:rgba(255,255,255,.055);line-height:1.55}
+#panelWindow.profiles-mode .public-profile-detail p strong{color:#ffd98a}
+#panelWindow.profiles-mode .public-profile-detail .action-button{background:linear-gradient(110deg,#ffd36b,#ff9cba);color:#421044;border:1px solid rgba(255,255,255,.55);box-shadow:0 4px 14px rgba(255,105,180,.15)}
+@media(max-width:600px){#panelWindow.profiles-mode{padding:10px}#panelWindow.profiles-mode .section-box{margin:2vh auto;padding:16px;border-radius:20px}#panelWindow.profiles-mode .public-profile-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}}
 .hobby-list{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 10px}
 .hobby-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #e65bc0;border-radius:18px;padding:9px 12px;background:#4b124e;color:#fff;cursor:pointer;font-size:13px;transition:background .15s,border-color .15s,transform .15s}.hobby-chip:active{transform:scale(.97)}.hobby-icon{font-size:19px;line-height:1}
 .hobby-chip.selected{background:linear-gradient(90deg,#ffbd45,#ff6d9d);color:#421044;border-color:#ffd36b;font-weight:bold}
@@ -379,6 +396,7 @@ html=`<div id="ownProfileHost"><p style="text-align:center">${loadingText[siteLa
 }
 document.getElementById("panelTitle").textContent=title;
 document.getElementById("panelContent").innerHTML=html;
+document.getElementById("panelWindow").classList.toggle("profiles-mode",type==="profiles");
 document.getElementById("panelWindow").style.display="block";
 if(type==="profile")loadOwnProfileView();
 if(type==="profiles")loadPublicProfiles();
@@ -401,38 +419,19 @@ function publicHobbies(values,other){const keys=Array.isArray(values)?values:[];
 async function loadPublicProfiles(){
  const host=document.getElementById("publicProfilesHost");if(!host)return;
  const t=publicProfileText[siteLanguage]||publicProfileText.lv;
- host.innerHTML=`<p class="profile-status" style="text-align:center">${escapeProfileText(t.loading)}</p>`;
- try{
-  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-  if(authError)throw authError;
-  if(!user){host.innerHTML=`<p class="profile-status">${escapeProfileText(t.signIn)}</p><div class="panel-list"><button class="panel-action" onclick="openAuthForm('login')">${escapeProfileText(PT().logIn)}</button></div>`;return;}
-  const {data,error}=await supabaseClient.from("profiles_public")
-   .select("user_id,nickname,age,city,country_code,gender,orientation,zodiac_sign,hobbies,hobby_other,bio,main_photo,faith,photos")
-   .neq("user_id",user.id).order("nickname",{ascending:true}).limit(40);
-  if(error)throw error;
-  publicProfiles=Array.isArray(data)?data:[];
-  if(!publicProfiles.length){host.innerHTML=`<p class="profile-status" style="text-align:center">${escapeProfileText(t.empty)}</p>`;return;}
-  host.innerHTML=`<div class="public-profile-grid">${publicProfiles.map((p,i)=>`<button type="button" class="public-profile-card" onclick="showPublicProfile(${i})"><img src="${escapeProfileText(p.main_photo||"")}" alt=""><strong>${escapeProfileText(p.nickname||"")}${p.age?`, ${escapeProfileText(p.age)}`:""}</strong><span>${escapeProfileText([p.city,countryNameFromCode(p.country_code)].filter(Boolean).join(", "))}</span></button>`).join("")}</div>`;
- }catch(error){
-  host.innerHTML=`<p class="profile-status">${escapeProfileText(t.error)} ${escapeProfileText(error.message||String(error))}</p>`;
- }
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+ if(authError||!user){host.innerHTML=`<p class="profile-status">${escapeProfileText(t.signIn)}</p><div class="panel-list"><button class="panel-action" onclick="openAuthForm('login')">${escapeProfileText(PT().logIn)}</button></div>`;return;}
+ const {data,error}=await supabaseClient.from("profiles_public").select("user_id,nickname,age,city,country_code,gender,orientation,zodiac_sign,hobbies,hobby_other,bio,main_photo,faith,photos").neq("user_id",user.id).order("nickname",{ascending:true}).limit(40);
+ if(error){host.innerHTML=`<p class="profile-status">${escapeProfileText(t.error)} ${escapeProfileText(error.message)}</p>`;return;}
+ publicProfiles=Array.isArray(data)?data:[];
+ if(!publicProfiles.length){host.innerHTML=`<p class="profile-status" style="text-align:center">${escapeProfileText(t.empty)}</p>`;return;}
+ host.innerHTML=`<div class="public-profile-grid">${publicProfiles.map((p,i)=>`<button type="button" class="public-profile-card" data-profile-index="${i}"><img src="${escapeProfileText(p.main_photo||"")}" alt=""><strong>${escapeProfileText(p.nickname||"")}${p.age?`, ${escapeProfileText(p.age)}`:""}</strong><span>${escapeProfileText([p.city,countryNameFromCode(p.country_code)].filter(Boolean).join(", "))}</span></button>`).join("")}</div>`;
+ host.querySelectorAll("[data-profile-index]").forEach(button=>button.addEventListener("click",()=>showPublicProfile(Number(button.dataset.profileIndex))));
 }
-async function showPublicProfile(index){
- const p=publicProfiles[index];
- const host=document.getElementById("publicProfilesHost");
- if(!p||!host)return;
+function showPublicProfile(index){
+ const p=publicProfiles[index];const host=document.getElementById("publicProfilesHost");if(!p||!host)return;
  const t=publicProfileText[siteLanguage]||publicProfileText.lv;
- host.innerHTML=`<p class="profile-status" style="text-align:center">${escapeProfileText(t.loading)}</p>`;
- let photoValues=Array.isArray(p.photos)?p.photos:[];
- // Load the gallery directly as well, so every saved profile photo can be shown.
- if(p.user_id){
-  try{
-   const {data,error}=await supabaseClient.from("profile_photos")
-    .select("photo_url,is_main,position").eq("user_id",p.user_id).order("position",{ascending:true});
-   if(!error&&Array.isArray(data)&&data.length)photoValues=data.map(photo=>photo.photo_url).filter(Boolean);
-  }catch(e){}
- }
- const urls=[p.main_photo,...photoValues.map(photo=>typeof photo==="string"?photo:photo?.photo_url)].filter((url,i,all)=>typeof url==="string"&&url&&all.indexOf(url)===i);
+ const photos=Array.isArray(p.photos)?p.photos:[];const urls=[p.main_photo,...photos].filter((url,i,all)=>url&&all.indexOf(url)===i);
  const fields=[];
  if(p.age)fields.push([t.age,p.age]);
  if(p.gender)fields.push([t.gender,publicGender(p.gender)]);
@@ -441,7 +440,7 @@ async function showPublicProfile(index){
  if(p.faith)fields.push([t.faith,publicFaith(p.faith)]);
  const location=[p.city,countryNameFromCode(p.country_code)].filter(Boolean).join(", ");if(location)fields.push([t.location,location]);
  const hobbies=publicHobbies(p.hobbies,p.hobby_other);
- host.innerHTML=`<div class="public-profile-detail"><button type="button" class="action-button" id="publicProfilesBack">${escapeProfileText(t.back)}</button><h3 style="color:#ffd36b">${escapeProfileText(p.nickname||"")}</h3>${urls.length?`<div class="public-profile-gallery">${urls.map(url=>`<img src="${escapeProfileText(url)}" alt="${escapeProfileText(p.nickname||"")}">`).join("")}</div>`:""}${fields.map(([label,value])=>`<p><strong>${escapeProfileText(label)}:</strong> ${escapeProfileText(value)}</p>`).join("")}${hobbies.length?`<p><strong>${escapeProfileText(t.hobbies)}:</strong> ${hobbies.map(escapeProfileText).join(" · ")}</p>`:""}${p.bio?`<p><strong>${escapeProfileText(t.about)}:</strong><br>${escapeProfileText(p.bio).replace(/\n/g,"<br>")}</p>`:""}</div>`;
+ host.innerHTML=`<div class="public-profile-detail"><button type="button" class="action-button" id="publicProfilesBack">${escapeProfileText(t.back)}</button><h3 style="color:#ffd36b">${escapeProfileText(p.nickname||"")}</h3><div class="public-profile-gallery">${urls.map(url=>`<img src="${escapeProfileText(url)}" alt="">`).join("")}</div>${fields.map(([label,value])=>`<p><strong>${escapeProfileText(label)}:</strong> ${escapeProfileText(value)}</p>`).join("")}${hobbies.length?`<p><strong>${escapeProfileText(t.hobbies)}:</strong> ${hobbies.map(escapeProfileText).join(" · ")}</p>`:""}${p.bio?`<p><strong>${escapeProfileText(t.about)}:</strong><br>${escapeProfileText(p.bio).replace(/\n/g,"<br>")}</p>`:""}</div>`;
  document.getElementById("publicProfilesBack").addEventListener("click",loadPublicProfiles);
 }
 
