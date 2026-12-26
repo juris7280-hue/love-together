@@ -190,6 +190,16 @@ lt:{nickname:"Slapyvardis",email:"El. paštas",password:"Slaptažodis",confirmPa
 et:{nickname:"Hüüdnimi",email:"E-post",password:"Parool",confirmPassword:"Korda parooli",birthDate:"Sünnikuupäev",register:"Registreeru",login:"Logi sisse"},
 pl:{nickname:"Pseudonim",email:"E-mail",password:"Hasło",confirmPassword:"Powtórz hasło",birthDate:"Data urodzenia",register:"Zarejestruj się",login:"Zaloguj się"}
 };
+const accountMenuText = {
+  lv:{myProfile:"Mans profils",signOut:"Izrakstīties",signedOut:"Tu esi izrakstījies."},
+  ru:{myProfile:"Мой профиль",signOut:"Выйти из аккаунта",signedOut:"Вы вышли из аккаунта."},
+  de:{myProfile:"Mein Profil",signOut:"Abmelden",signedOut:"Du wurdest abgemeldet."},
+  en:{myProfile:"My profile",signOut:"Log out",signedOut:"You have been logged out."},
+  lt:{myProfile:"Mano profilis",signOut:"Atsijungti",signedOut:"Atsijungėte."},
+  et:{myProfile:"Minu profiil",signOut:"Logi välja",signedOut:"Oled välja loginud."},
+  pl:{myProfile:"Mój profil",signOut:"Wyloguj się",signedOut:"Wylogowano."}
+};
+
 const authSwitchText = {
   lv: {hasAccount:"Jau ir konts?", noAccount:"Nav konta?"},
   ru: {hasAccount:"Уже есть аккаунт?", noAccount:"Нет аккаунта?"},
@@ -289,10 +299,10 @@ title=t.language;
 html=`<p>${t.languageText}</p><div class="language-options">${Object.keys(languageNames).map(code=>`<button class="${code===siteLanguage?"selected":""}" onclick="setSiteLanguage('${code}')">${languageNames[code]}</button>`).join("")}</div>`;
 }else if(type==="menu"){
 title=t.menu;const items=[["rooms","💬"],["compatibility","💞"],["spark","✨"],["support","🤝"],["ads","📢"],["profile","👤"],["messages","✉️"],["vip","👑"],["gifts","🎁"]];
-html=`<p>${t.menuText}</p><div class="panel-list">${items.map(([key,icon])=>`<button class="panel-action" onclick="menuNavigate('${key}')">${icon} ${t[key]}</button>`).join("")}</div>`;
+html=`<p>${t.menuText}</p><div class="panel-list">${items.map(([key,icon])=>`<button class="panel-action" onclick="menuNavigate('${key}')">${icon} ${key==="profile"?accountMenuText[siteLanguage].myProfile:t[key]}</button>`).join("")}<button class="panel-action" onclick="signOutUser()">🚪 ${accountMenuText[siteLanguage].signOut}</button></div>`;
 }else{
 const data={vip:["vip","👑",t.vipText],gifts:["gifts","🎁",t.giftsText],notifications:["notifications","🔔",t.notificationsText],messages:["messages","✉️",t.messagesText],profile:["profile","👤",t.profileText],profiles:["profiles","💗",t.profilesText]};
-const item=data[type];title=item[1]+" "+t[item[0]];html=`<p>${item[2]}</p>`;
+const item=data[type];title=type==="profile"?"👤 "+accountMenuText[siteLanguage].myProfile:item[1]+" "+t[item[0]];html=`<p>${item[2]}</p>`;
 if(type==="messages")html+=`<div class="panel-list"><button class="panel-action" onclick="registrationNotice()">${t.login}</button></div>`;
 if(type==="profiles")html=`<div id="publicProfilesHost"><p class="profile-status" style="text-align:center">${publicProfileText[siteLanguage].loading}</p></div>`;
 if(type==="profile"){
@@ -768,6 +778,17 @@ function setSiteLanguage(code){
 if(!languages[code])return;
 siteLanguage=code;localStorage.setItem("loveTogetherLanguage",code);
 document.documentElement.lang=code;renderArtworkText();renderRooms();closeAllSections();
+}
+async function signOutUser(){
+  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+  if(authError){alert(authError.message);return;}
+  if(!user){alert(accountMenuText[siteLanguage].signedOut);return;}
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){alert(error.message);return;}
+  closeAllSections();
+  document.getElementById("panelWindow").style.display="none";
+  alert(accountMenuText[siteLanguage].signedOut);
+  window.location.reload();
 }
 function menuNavigate(key){
 if(key==="rooms"){openRooms();return}
