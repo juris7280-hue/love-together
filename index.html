@@ -292,7 +292,10 @@ html=`<p>${t.menuText}</p><div class="panel-list">${items.map(([key,icon])=>`<bu
 const data={vip:["vip","👑",t.vipText],gifts:["gifts","🎁",t.giftsText],notifications:["notifications","🔔",t.notificationsText],messages:["messages","✉️",t.messagesText],profile:["profile","👤",t.profileText],profiles:["profiles","💗",t.profilesText]};
 const item=data[type];title=item[1]+" "+t[item[0]];html=`<p>${item[2]}</p>`;
 if(type==="messages")html+=`<div class="panel-list"><button class="panel-action" onclick="registrationNotice()">${t.login}</button></div>`;
-if(type==="profile")html=`<div id="profileEditor"><p style="text-align:center">Ielādē profilu...</p></div>`;
+if(type==="profile"){
+const loadingText={lv:"Ielādē profilu...",ru:"Загрузка профиля...",de:"Profil wird geladen...",en:"Loading profile...",lt:"Įkeliamas profilis...",et:"Profiili laadimine...",pl:"Ładowanie profilu..."};
+html=`<div id="profileEditor"><p style="text-align:center">${loadingText[siteLanguage]||loadingText.lv}</p></div>`;
+}
 }
 document.getElementById("panelTitle").textContent=title;
 document.getElementById("panelContent").innerHTML=html;
