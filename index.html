@@ -899,6 +899,8 @@ function openAuthForm(mode){
       <input id="authEmail" type="email" placeholder="${t.email}" required>
       <label>${t.password}</label>
       <input id="authPassword" type="password" placeholder="${t.password}" required>
+      ${mode==="login"?`<p style="text-align:right;margin:4px 0 10px;font-size:13px;"><a href="#" onclick="sendPasswordReset();return false;" style="color:#ffd36b;">${forgotPasswordText[siteLanguage].link}</a></p>`:""}
+      <p id="authStatus" style="text-align:center;margin:8px 0;font-size:13px;" aria-live="polite"></p>
       ${mode==="register"?`
         <label>${t.confirmPassword}</label>
         <input id="authConfirmPassword" type="password" placeholder="${t.confirmPassword}" required>
@@ -914,6 +916,31 @@ ${mode==="register"?t.login:t.register}
   document.getElementById("panelWindow").style.display="block";
 }
   
+const forgotPasswordText={
+  lv:{link:"Aizmirsi paroli?",enterEmail:"Vispirms ievadi savu e-pasta adresi.",sent:"Paroles atjaunošanas saite nosūtīta uz tavu e-pastu.",error:"Neizdevās nosūtīt paroles atjaunošanas saiti:"},
+  ru:{link:"Забыли пароль?",enterEmail:"Сначала введи свой адрес электронной почты.",sent:"Ссылка для сброса пароля отправлена на твою почту.",error:"Не удалось отправить ссылку для сброса пароля:"},
+  de:{link:"Passwort vergessen?",enterEmail:"Gib zuerst deine E-Mail-Adresse ein.",sent:"Der Link zum Zurücksetzen des Passworts wurde an deine E-Mail gesendet.",error:"Der Link zum Zurücksetzen des Passworts konnte nicht gesendet werden:"},
+  en:{link:"Forgot password?",enterEmail:"Enter your email address first.",sent:"A password reset link has been sent to your email.",error:"Could not send the password reset link:"},
+  lt:{link:"Pamiršote slaptažodį?",enterEmail:"Pirmiausia įveskite savo el. pašto adresą.",sent:"Slaptažodžio atkūrimo nuoroda išsiųsta į jūsų el. paštą.",error:"Nepavyko išsiųsti slaptažodžio atkūrimo nuorodos:"},
+  et:{link:"Unustasid parooli?",enterEmail:"Sisesta kõigepealt oma e-posti aadress.",sent:"Parooli lähtestamise link saadeti sinu e-postile.",error:"Parooli lähtestamise linki ei õnnestunud saata:"},
+  pl:{link:"Nie pamiętasz hasła?",enterEmail:"Najpierw wpisz swój adres e-mail.",sent:"Link do resetowania hasła został wysłany na Twój adres e-mail.",error:"Nie udało się wysłać linku do resetowania hasła:"}
+};
+
+async function sendPasswordReset(){
+  const email=document.getElementById("authEmail").value.trim();
+  const status=document.getElementById("authStatus");
+  const t=forgotPasswordText[siteLanguage]||forgotPasswordText.lv;
+  if(!email){
+    status.textContent=t.enterEmail;
+    return;
+  }
+  status.textContent="";
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+    redirectTo:window.location.origin
+  });
+  status.textContent=error?t.error+" "+error.message:t.sent;
+}
+
 async function submitAuth(mode){
   const email=document.getElementById("authEmail").value.trim();
   const password=document.getElementById("authPassword").value;
@@ -965,9 +992,9 @@ async function submitAuth(mode){
 
     if(result.error) throw result.error;
 
-    alert(mode==="register"
-      ?authAlerts[siteLanguage][3]
-      :authAlerts[siteLanguage][4]);
+    if(mode==="register"){
+      alert(authAlerts[siteLanguage][3]);
+    }
     closeAllSections();
 
   }catch(error){
