@@ -261,7 +261,7 @@ renderRoomCards();
 }
 function renderRoomCards(){
 const t=T();
-const publicHTML=roomKeys.map(([emoji,name,desc])=>`<div class="room-card"><h3>${emoji} ${t[name]}</h3><p>${t[desc]}</p><button onclick="registrationNotice()">${t.join}</button></div>`).join("")+`<div class="room-card"><h3>🔞 ${t.intimate}</h3><p>${t.intimateDesc}</p><button onclick="premiumNotice()">${t.premiumAccess}</button></div>`;
+const publicHTML=roomKeys.map(([emoji,name,desc])=>`<div class="room-card"><h3>${emoji} ${t[name]}</h3><p>${t[desc]}</p><button onclick="joinPublicRoom('${name}')">${t.join}</button></div>`).join("")+`<div class="room-card"><h3>🔞 ${t.intimate}</h3><p>${t.intimateDesc}</p><button onclick="premiumNotice()">${t.premiumAccess}</button></div>`;
 document.getElementById("publicRooms").innerHTML=publicHTML;
 const anonymousHTML=roomKeys.map(([emoji,name])=>`<div class="room-card"><h3>${emoji} ${t[name]}</h3><button onclick="startAnonymous('${name}')">${t.enter}</button></div>`).join("")+`<div class="room-card"><h3>🔞 ${t.intimate}</h3><p>${t.intimateDesc}</p><button onclick="premiumNotice()">${t.premiumAccess}</button></div>`;
 document.getElementById("anonymousRooms").innerHTML=anonymousHTML;
@@ -272,7 +272,49 @@ document.getElementById(tabId).classList.remove("hidden");
 document.querySelectorAll(".room-tabs button").forEach(btn=>btn.classList.remove("active"));
 button.classList.add("active");document.getElementById("chatArea").style.display="none";
 }
-function registrationNotice(){alert(T().registrationAlert)}
+async function registrationNotice(){
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error)throw error;
+    if(!user){
+      alert(T().registrationAlert);
+      openAuthForm("login");
+      return false;
+    }
+    return true;
+  }catch(error){
+    alert(error.message||T().registrationAlert);
+    return false;
+  }
+}
+async function joinPublicRoom(name){
+  try{
+    const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+    if(authError)throw authError;
+    if(!user){
+      alert(T().registrationAlert);
+      openAuthForm("login");
+      return;
+    }
+    const {data:profile,error:profileError}=await supabaseClient
+      .from("profiles")
+      .select("nickname")
+      .eq("user_id",user.id)
+      .maybeSingle();
+    if(profileError)throw profileError;
+    const nickname=profile?.nickname||user.user_metadata?.nickname||user.email?.split("@")[0]||"Lietotājs";
+    document.getElementById("chatArea").style.display="block";
+    document.getElementById("roomTitle").textContent="❤️ "+T()[name];
+    document.getElementById("chatMessages").textContent="";
+    const welcome=document.createElement("p");
+    welcome.textContent=(siteLanguage==="lv"?"Laipni lūgts publiskajā istabā, ":"Welcome to the public room, ")+nickname+"!";
+    document.getElementById("chatMessages").appendChild(welcome);
+    document.getElementById("chatInput").value="";
+    document.getElementById("chatInput").placeholder=T().chatPlaceholder;
+  }catch(error){
+    alert((siteLanguage==="lv"?"Neizdevās atvērt istabu: ":"Could not open room: ")+(error.message||""));
+  }
+}
 function premiumNotice(){alert(T().premiumAlert)}
 function startAnonymous(name){
 const nickname=document.getElementById("nickname").value.trim();
