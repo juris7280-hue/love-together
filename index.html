@@ -335,6 +335,10 @@ const citySuggestions = {
   Iceland:["Reykjavík","Kópavogur","Hafnarfjörður"]
 };
 
+const countryCodes = {Austria:"AT",Belgium:"BE",Bulgaria:"BG",Croatia:"HR",Cyprus:"CY",Czechia:"CZ",Denmark:"DK",Estonia:"EE",Finland:"FI",France:"FR",Germany:"DE",Greece:"GR",Hungary:"HU",Iceland:"IS",Ireland:"IE",Italy:"IT",Latvia:"LV",Liechtenstein:"LI",Lithuania:"LT",Luxembourg:"LU",Malta:"MT",Moldova:"MD",Monaco:"MC",Montenegro:"ME",Netherlands:"NL","North Macedonia":"MK",Norway:"NO",Poland:"PL",Portugal:"PT",Romania:"RO","San Marino":"SM",Serbia:"RS",Slovakia:"SK",Slovenia:"SI",Spain:"ES",Sweden:"SE",Switzerland:"CH",Ukraine:"UA","United Kingdom":"GB","Vatican City":"VA"};
+function countryCodeFromName(name){return countryCodes[name]||"";}
+function countryNameFromCode(code){return Object.keys(countryCodes).find(name=>countryCodes[name]===code)||"";}
+
 let profilePhotoRows = [];
 
 function updateCitySuggestions(){
@@ -361,11 +365,11 @@ async function loadProfileEditor(){
     return;
   }
   const {data:profile,error}=await supabaseClient.from("profiles")
-    .select("nickname,birth_date,bio,city,country,gender,orientation,main_photo")
+    .select("nickname,birth_date,bio,city,country_code,gender,orientation,main_photo")
     .eq("user_id",user.id).maybeSingle();
   if(error){host.innerHTML=`<div class="profile-status">Neizdevās ielādēt profilu: ${escapeProfileText(error.message)}</div>`;return;}
   const p=profile||{};
-  const country=p.country||"";
+  const country=countryNameFromCode(p.country_code)||"";
   const {data:photos}=await supabaseClient.from("profile_photos")
     .select("photo_url,is_main,position").eq("user_id",user.id).order("position",{ascending:true});
   profilePhotoRows=photos||[];
@@ -496,7 +500,7 @@ async function saveProfile(event){
       user_id:user.id,
       nickname:document.getElementById("profileNickname").value.trim(),
       birth_date:birthDate,
-      country:country,
+      country_code:countryCodeFromName(country),
       city:document.getElementById("profileCity").value.trim(),
       gender:document.getElementById("profileGender").value,
       orientation:document.getElementById("profileOrientation").value,
@@ -542,24 +546,6 @@ async function saveProfile(event){
 }
 
 function escapeProfileText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-async function saveProfile(event){
-  event.preventDefault();
-  const status=document.getElementById("profileSaveStatus");
-  status.textContent="Saglabā...";
-  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-  if(authError||!user){status.textContent="Vispirms pieslēdzies savam kontam.";return;}
-  const birthDate=document.getElementById("profileBirthDate").value;
-  const age=(Date.now()-new Date(birthDate).getTime())/31557600000;
-  if(!birthDate||age<18){status.textContent="Profilu var izveidot tikai no 18 gadu vecuma.";return;}
-  const values={user_id:user.id,nickname:document.getElementById("profileNickname").value.trim(),birth_date:birthDate,city:document.getElementById("profileCity").value.trim(),gender:document.getElementById("profileGender").value,orientation:document.getElementById("profileOrientation").value,bio:document.getElementById("profileBio").value.trim(),main_photo:document.getElementById("profilePhoto").value.trim()};
-  if(!values.nickname){status.textContent="Ievadi segvārdu.";return;}
-  const {data:existing,error:findError}=await supabaseClient.from("profiles").select("id").eq("user_id",user.id).maybeSingle();
-  if(findError){status.textContent="Neizdevās pārbaudīt profilu: "+findError.message;return;}
-  const query=existing?supabaseClient.from("profiles").update(values).eq("user_id",user.id):supabaseClient.from("profiles").insert(values);
-  const {error}=await query;
-  status.textContent=error?"Profila saglabāšana neizdevās: "+error.message:"Profils veiksmīgi saglabāts! ❤️";
-}
-
 function openAuthForm(mode){
   closeAllSections();
   const t=registrationText[siteLanguage];
