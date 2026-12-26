@@ -401,19 +401,38 @@ function publicHobbies(values,other){const keys=Array.isArray(values)?values:[];
 async function loadPublicProfiles(){
  const host=document.getElementById("publicProfilesHost");if(!host)return;
  const t=publicProfileText[siteLanguage]||publicProfileText.lv;
- const {data:{user},error:authError}=await supabaseClient.auth.getUser();
- if(authError||!user){host.innerHTML=`<p class="profile-status">${escapeProfileText(t.signIn)}</p><div class="panel-list"><button class="panel-action" onclick="openAuthForm('login')">${escapeProfileText(PT().logIn)}</button></div>`;return;}
- const {data,error}=await supabaseClient.from("profiles_public").select("user_id,nickname,age,city,country_code,gender,orientation,zodiac_sign,hobbies,hobby_other,bio,main_photo,faith,photos").neq("user_id",user.id).order("nickname",{ascending:true}).limit(40);
- if(error){host.innerHTML=`<p class="profile-status">${escapeProfileText(t.error)} ${escapeProfileText(error.message)}</p>`;return;}
- publicProfiles=Array.isArray(data)?data:[];
- if(!publicProfiles.length){host.innerHTML=`<p class="profile-status" style="text-align:center">${escapeProfileText(t.empty)}</p>`;return;}
- host.innerHTML=`<div class="public-profile-grid">${publicProfiles.map((p,i)=>`<button type="button" class="public-profile-card" data-profile-index="${i}"><img src="${escapeProfileText(p.main_photo||"")}" alt=""><strong>${escapeProfileText(p.nickname||"")}${p.age?`, ${escapeProfileText(p.age)}`:""}</strong><span>${escapeProfileText([p.city,countryNameFromCode(p.country_code)].filter(Boolean).join(", "))}</span></button>`).join("")}</div>`;
- host.querySelectorAll("[data-profile-index]").forEach(button=>button.addEventListener("click",()=>showPublicProfile(Number(button.dataset.profileIndex))));
+ host.innerHTML=`<p class="profile-status" style="text-align:center">${escapeProfileText(t.loading)}</p>`;
+ try{
+  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+  if(authError)throw authError;
+  if(!user){host.innerHTML=`<p class="profile-status">${escapeProfileText(t.signIn)}</p><div class="panel-list"><button class="panel-action" onclick="openAuthForm('login')">${escapeProfileText(PT().logIn)}</button></div>`;return;}
+  const {data,error}=await supabaseClient.from("profiles_public")
+   .select("user_id,nickname,age,city,country_code,gender,orientation,zodiac_sign,hobbies,hobby_other,bio,main_photo,faith,photos")
+   .neq("user_id",user.id).order("nickname",{ascending:true}).limit(40);
+  if(error)throw error;
+  publicProfiles=Array.isArray(data)?data:[];
+  if(!publicProfiles.length){host.innerHTML=`<p class="profile-status" style="text-align:center">${escapeProfileText(t.empty)}</p>`;return;}
+  host.innerHTML=`<div class="public-profile-grid">${publicProfiles.map((p,i)=>`<button type="button" class="public-profile-card" onclick="showPublicProfile(${i})"><img src="${escapeProfileText(p.main_photo||"")}" alt=""><strong>${escapeProfileText(p.nickname||"")}${p.age?`, ${escapeProfileText(p.age)}`:""}</strong><span>${escapeProfileText([p.city,countryNameFromCode(p.country_code)].filter(Boolean).join(", "))}</span></button>`).join("")}</div>`;
+ }catch(error){
+  host.innerHTML=`<p class="profile-status">${escapeProfileText(t.error)} ${escapeProfileText(error.message||String(error))}</p>`;
+ }
 }
-function showPublicProfile(index){
- const p=publicProfiles[index];const host=document.getElementById("publicProfilesHost");if(!p||!host)return;
+async function showPublicProfile(index){
+ const p=publicProfiles[index];
+ const host=document.getElementById("publicProfilesHost");
+ if(!p||!host)return;
  const t=publicProfileText[siteLanguage]||publicProfileText.lv;
- const photos=Array.isArray(p.photos)?p.photos:[];const urls=[p.main_photo,...photos].filter((url,i,all)=>url&&all.indexOf(url)===i);
+ host.innerHTML=`<p class="profile-status" style="text-align:center">${escapeProfileText(t.loading)}</p>`;
+ let photoValues=Array.isArray(p.photos)?p.photos:[];
+ // Load the gallery directly as well, so every saved profile photo can be shown.
+ if(p.user_id){
+  try{
+   const {data,error}=await supabaseClient.from("profile_photos")
+    .select("photo_url,is_main,position").eq("user_id",p.user_id).order("position",{ascending:true});
+   if(!error&&Array.isArray(data)&&data.length)photoValues=data.map(photo=>photo.photo_url).filter(Boolean);
+  }catch(e){}
+ }
+ const urls=[p.main_photo,...photoValues.map(photo=>typeof photo==="string"?photo:photo?.photo_url)].filter((url,i,all)=>typeof url==="string"&&url&&all.indexOf(url)===i);
  const fields=[];
  if(p.age)fields.push([t.age,p.age]);
  if(p.gender)fields.push([t.gender,publicGender(p.gender)]);
@@ -422,7 +441,7 @@ function showPublicProfile(index){
  if(p.faith)fields.push([t.faith,publicFaith(p.faith)]);
  const location=[p.city,countryNameFromCode(p.country_code)].filter(Boolean).join(", ");if(location)fields.push([t.location,location]);
  const hobbies=publicHobbies(p.hobbies,p.hobby_other);
- host.innerHTML=`<div class="public-profile-detail"><button type="button" class="action-button" id="publicProfilesBack">${escapeProfileText(t.back)}</button><h3 style="color:#ffd36b">${escapeProfileText(p.nickname||"")}</h3><div class="public-profile-gallery">${urls.map(url=>`<img src="${escapeProfileText(url)}" alt="">`).join("")}</div>${fields.map(([label,value])=>`<p><strong>${escapeProfileText(label)}:</strong> ${escapeProfileText(value)}</p>`).join("")}${hobbies.length?`<p><strong>${escapeProfileText(t.hobbies)}:</strong> ${hobbies.map(escapeProfileText).join(" · ")}</p>`:""}${p.bio?`<p><strong>${escapeProfileText(t.about)}:</strong><br>${escapeProfileText(p.bio).replace(/\n/g,"<br>")}</p>`:""}</div>`;
+ host.innerHTML=`<div class="public-profile-detail"><button type="button" class="action-button" id="publicProfilesBack">${escapeProfileText(t.back)}</button><h3 style="color:#ffd36b">${escapeProfileText(p.nickname||"")}</h3>${urls.length?`<div class="public-profile-gallery">${urls.map(url=>`<img src="${escapeProfileText(url)}" alt="${escapeProfileText(p.nickname||"")}">`).join("")}</div>`:""}${fields.map(([label,value])=>`<p><strong>${escapeProfileText(label)}:</strong> ${escapeProfileText(value)}</p>`).join("")}${hobbies.length?`<p><strong>${escapeProfileText(t.hobbies)}:</strong> ${hobbies.map(escapeProfileText).join(" · ")}</p>`:""}${p.bio?`<p><strong>${escapeProfileText(t.about)}:</strong><br>${escapeProfileText(p.bio).replace(/\n/g,"<br>")}</p>`:""}</div>`;
  document.getElementById("publicProfilesBack").addEventListener("click",loadPublicProfiles);
 }
 
