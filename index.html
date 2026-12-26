@@ -869,7 +869,7 @@ async function submitAuth(mode){
     alert(mode==="register"
       ?authAlerts[siteLanguage][3]
       :authAlerts[siteLanguage][4]);
-    if(mode==="login")openPanel("profile");
+    closeAllSections();
 
   }catch(error){
     alert(error.message);
