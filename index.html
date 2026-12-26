@@ -145,12 +145,14 @@ h2{color:#ffd36b;text-align:center}
 <label id="nicknameLabel" for="nickname"></label>
 <input id="nickname" maxlength="24">
 <div id="anonymousRooms"></div>
-<div id="chatArea">
+</div>
+<div id="chatArea" style="display:none">
+<button class="action-button" id="backRoomsButton" onclick="leaveChat()">← Atpakaļ uz istabām</button>
 <h3 id="roomTitle"></h3><div class="notice" id="chatNotice"></div>
 <div id="chatMessages"></div>
 <div class="chat-controls"><input id="chatInput"><button class="action-button" id="sendButton" onclick="sendChat()"></button></div>
 <button class="action-button" id="leaveButton" onclick="leaveChat()"></button>
-</div></div>
+</div>
 <div id="privateTab" class="hidden"><div class="notice" id="privateNotice"></div><button class="action-button" id="loginButton" onclick="registrationNotice()"></button></div>
 </div></div>
 
@@ -240,6 +242,20 @@ const map={compatibilityWindow:["compatibilityTitle","compatibilityText","compat
 const item=map[id];if(item){document.getElementById(item[0]).textContent=t[item[2]];document.getElementById(item[1]).textContent=t.sectionText}
 document.getElementById(id).style.display="block";
 }
+const roomLanguage={general:"en",lgbt:"en",latvian:"lv",german:"de",russian:"ru",english:"en",lithuanian:"lt",estonian:"et",polish:"pl"};
+const chatUi={
+ lv:{notice:"Šī ir {language} valodas istaba. Sarunājies izvēlētajā valodā.",placeholder:"Raksti ziņu...",send:"Sūtīt",leave:"Iziet no istabas",back:"← Atpakaļ uz istabām",welcome:"Laipni lūgts, {name}! Sāc sarunu."},
+ de:{notice:"Dies ist ein deutschsprachiger Raum. Bitte chatte auf Deutsch.",placeholder:"Nachricht schreiben...",send:"Senden",leave:"Raum verlassen",back:"← Zurück zu den Räumen",welcome:"Willkommen, {name}! Beginne das Gespräch."},
+ ru:{notice:"Это русскоязычная комната. Пожалуйста, общайтесь на русском.",placeholder:"Написать сообщение...",send:"Отправить",leave:"Покинуть комнату",back:"← Назад к комнатам",welcome:"Добро пожаловать, {name}! Начинай общение."},
+ en:{notice:"This is an English-language room. Please chat in English.",placeholder:"Write a message...",send:"Send",leave:"Leave room",back:"← Back to rooms",welcome:"Welcome, {name}! Start chatting."},
+ lt:{notice:"Tai lietuvių kalbos kambarys. Bendraukite lietuviškai.",placeholder:"Rašyti žinutę...",send:"Siųsti",leave:"Išeiti iš kambario",back:"← Atgal į kambarius",welcome:"Sveiki, {name}! Pradėkite pokalbį."},
+ et:{notice:"See on eestikeelne jututuba. Palun vestle eesti keeles.",placeholder:"Kirjuta sõnum...",send:"Saada",leave:"Lahku toast",back:"← Tagasi tubadesse",welcome:"Tere tulemast, {name}! Alusta vestlust."},
+ pl:{notice:"To pokój polskojęzyczny. Rozmawiaj po polsku.",placeholder:"Napisz wiadomość...",send:"Wyślij",leave:"Opuść pokój",back:"← Wróć do pokoi",welcome:"Witaj, {name}! Rozpocznij rozmowę."}
+};
+let activeRoomName="";
+let activeRoomLang="lv";
+let activeChatNickname="";
+let activeChatMode="anonymous";
 function renderRooms(){
 const t=T();
 document.getElementById("roomsTitle").textContent="❤️ "+t.rooms;
@@ -253,10 +269,6 @@ document.getElementById("nicknameLabel").textContent=t.nickname;
 document.getElementById("nickname").placeholder=t.nicknamePlaceholder;
 document.getElementById("privateNotice").textContent="✉️ "+t.privateNotice;
 document.getElementById("loginButton").textContent=t.login;
-document.getElementById("chatNotice").textContent=t.chatNotice;
-document.getElementById("chatInput").placeholder=t.chatPlaceholder;
-document.getElementById("sendButton").textContent=t.send;
-document.getElementById("leaveButton").textContent=t.leave;
 renderRoomCards();
 }
 function renderRoomCards(){
@@ -272,68 +284,60 @@ document.getElementById(tabId).classList.remove("hidden");
 document.querySelectorAll(".room-tabs button").forEach(btn=>btn.classList.remove("active"));
 button.classList.add("active");document.getElementById("chatArea").style.display="none";
 }
-async function registrationNotice(){
-  try{
-    const {data:{user},error}=await supabaseClient.auth.getUser();
-    if(error)throw error;
-    if(!user){
-      alert(T().registrationAlert);
-      openAuthForm("login");
-      return false;
-    }
-    return true;
-  }catch(error){
-    alert(error.message||T().registrationAlert);
-    return false;
-  }
+function registrationNotice(){alert(T().registrationAlert)}
+function premiumNotice(){alert(T().premiumAlert)}
+function showChatRoom(name,nickname,mode){
+ activeRoomName=name;activeRoomLang=roomLanguage[name]||"en";activeChatNickname=nickname;activeChatMode=mode;
+ const ui=chatUi[activeRoomLang]||chatUi.en;
+ const t=T();
+ document.getElementById("publicTab").classList.add("hidden");
+ document.getElementById("anonymousTab").classList.add("hidden");
+ document.getElementById("privateTab").classList.add("hidden");
+ document.querySelector(".room-tabs").classList.add("hidden");
+ document.getElementById("roomsIntro").classList.add("hidden");
+ document.getElementById("chatArea").style.display="block";
+ document.getElementById("roomTitle").textContent="❤️ "+t[name];
+ document.getElementById("chatNotice").textContent=ui.notice;
+ document.getElementById("chatInput").placeholder=ui.placeholder;
+ document.getElementById("sendButton").textContent=ui.send;
+ document.getElementById("leaveButton").textContent=ui.leave;
+ document.getElementById("backRoomsButton").textContent=ui.back;
+ document.getElementById("chatMessages").textContent="";
+ const welcome=document.createElement("p");welcome.textContent=ui.welcome.replace("{name}",nickname);
+ document.getElementById("chatMessages").appendChild(welcome);
 }
 async function joinPublicRoom(name){
-  try{
-    const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-    if(authError)throw authError;
-    if(!user){
-      alert(T().registrationAlert);
-      openAuthForm("login");
-      return;
-    }
-    const {data:profile,error:profileError}=await supabaseClient
-      .from("profiles")
-      .select("nickname")
-      .eq("user_id",user.id)
-      .maybeSingle();
-    if(profileError)throw profileError;
-    const nickname=profile?.nickname||user.user_metadata?.nickname||user.email?.split("@")[0]||"Lietotājs";
-    document.getElementById("chatArea").style.display="block";
-    document.getElementById("roomTitle").textContent="❤️ "+T()[name];
-    document.getElementById("chatMessages").textContent="";
-    const welcome=document.createElement("p");
-    welcome.textContent=(siteLanguage==="lv"?"Laipni lūgts publiskajā istabā, ":"Welcome to the public room, ")+nickname+"!";
-    document.getElementById("chatMessages").appendChild(welcome);
-    document.getElementById("chatInput").value="";
-    document.getElementById("chatInput").placeholder=T().chatPlaceholder;
-  }catch(error){
-    alert((siteLanguage==="lv"?"Neizdevās atvērt istabu: ":"Could not open room: ")+(error.message||""));
-  }
+ try{
+  const {data:{user},error}=await supabaseClient.auth.getUser();
+  if(error)throw error;
+  if(!user){alert(T().registrationAlert);openAuthForm("login");return;}
+  const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("nickname").eq("user_id",user.id).maybeSingle();
+  if(profileError)throw profileError;
+  const nickname=profile?.nickname||user.user_metadata?.nickname||user.email?.split("@")[0]||"User";
+  showChatRoom(name,nickname,"public");
+ }catch(error){alert((siteLanguage==="lv"?"Neizdevās atvērt istabu: ":"Could not open room: ")+(error.message||""));}
 }
-function premiumNotice(){alert(T().premiumAlert)}
 function startAnonymous(name){
-const nickname=document.getElementById("nickname").value.trim();
-if(!nickname){alert(T().nicknameAlert);return}
-document.getElementById("chatArea").style.display="block";
-document.getElementById("roomTitle").textContent="❤️ "+T()[name];
-document.getElementById("chatMessages").textContent="";
-const welcome=document.createElement("p");
-welcome.textContent=T().chatWelcome.replace("{name}",nickname);
-document.getElementById("chatMessages").appendChild(welcome);
+ const nickname=document.getElementById("nickname").value.trim();
+ if(!nickname){alert(T().nicknameAlert);return;}
+ showChatRoom(name,nickname,"anonymous");
 }
 function sendChat(){
-const input=document.getElementById("chatInput");
-const nickname=document.getElementById("nickname").value.trim();
-if(!input.value.trim())return;
-const msg=document.createElement("p");msg.textContent=nickname+": "+input.value.trim();
-document.getElementById("chatMessages").appendChild(msg);input.value="";
+ const input=document.getElementById("chatInput");
+ if(!input.value.trim())return;
+ const msg=document.createElement("p");msg.textContent=activeChatNickname+": "+input.value.trim();
+ document.getElementById("chatMessages").appendChild(msg);input.value="";
 }
-function leaveChat(){document.getElementById("chatArea").style.display="none";document.getElementById("chatMessages").textContent="";document.getElementById("chatInput").value=""}
+function leaveChat(){
+ document.getElementById("chatArea").style.display="none";
+ document.getElementById("chatMessages").textContent="";
+ document.getElementById("chatInput").value="";
+ document.querySelector(".room-tabs").classList.remove("hidden");
+ document.getElementById("roomsIntro").classList.remove("hidden");
+ const active=document.querySelector(".room-tabs button.active")||document.getElementById("tabPublic");
+ const tabId=active.id==="tabAnonymous"?"anonymousTab":active.id==="tabPrivate"?"privateTab":"publicTab";
+ document.getElementById(tabId).classList.remove("hidden");
+}
 function openPanel(type){
 closeAllSections();const t=T();let title="",html="";
 if(type==="language"){
