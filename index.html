@@ -307,13 +307,13 @@ if(type==="messages")html+=`<div class="panel-list"><button class="panel-action"
 if(type==="profiles")html=`<div id="publicProfilesHost"><p class="profile-status" style="text-align:center">${publicProfileText[siteLanguage].loading}</p></div>`;
 if(type==="profile"){
 const loadingText={lv:"Ielādē profilu...",ru:"Загрузка профиля...",de:"Profil wird geladen...",en:"Loading profile...",lt:"Įkeliamas profilis...",et:"Profiili laadimine...",pl:"Ładowanie profilu..."};
-html=`<div id="profileEditor"><p style="text-align:center">${loadingText[siteLanguage]||loadingText.lv}</p></div>`;
+html=`<div id="ownProfileHost"><p style="text-align:center">${loadingText[siteLanguage]||loadingText.lv}</p></div>`;
 }
 }
 document.getElementById("panelTitle").textContent=title;
 document.getElementById("panelContent").innerHTML=html;
 document.getElementById("panelWindow").style.display="block";
-if(type==="profile")loadProfileEditor();
+if(type==="profile")loadOwnProfileView();
 if(type==="profiles")loadPublicProfiles();
 }
 
@@ -462,8 +462,31 @@ function toggleHobby(value,button){
     document.getElementById("profileSaveStatus").textContent=t.hobbyHelp;
   }
 }
+
+async function loadOwnProfileView(){
+ const host=document.getElementById("ownProfileHost");if(!host)return;
+ const t=publicProfileText[siteLanguage]||publicProfileText.lv;
+ const editLabels={lv:"✏️ Labot profilu",ru:"✏️ Редактировать профиль",de:"✏️ Profil bearbeiten",en:"✏️ Edit profile",lt:"✏️ Redaguoti profilį",et:"✏️ Muuda profiili",pl:"✏️ Edytuj profil"};
+ const emptyLabels={lv:"Tavs profils vēl nav izveidots.",ru:"Твой профиль ещё не создан.",de:"Dein Profil wurde noch nicht erstellt.",en:"Your profile has not been created yet.",lt:"Tavo profilis dar nesukurtas.",et:"Sinu profiil pole veel loodud.",pl:"Twój profil nie został jeszcze utworzony."};
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+ if(authError||!user){host.innerHTML=`<p class="profile-status">${escapeProfileText(t.signIn)}</p><div class="panel-list"><button class="panel-action" onclick="openAuthForm('login')">${escapeProfileText(PT().logIn)}</button></div>`;return;}
+ const {data:p,error}=await supabaseClient.from("profiles_public").select("user_id,nickname,age,city,country_code,gender,orientation,zodiac_sign,hobbies,hobby_other,bio,main_photo,faith,photos").eq("user_id",user.id).maybeSingle();
+ if(error){host.innerHTML=`<p class="profile-status">${escapeProfileText(t.error)} ${escapeProfileText(error.message)}</p><button class="panel-action" onclick="loadProfileEditor()">${escapeProfileText(editLabels[siteLanguage]||editLabels.lv)}</button>`;return;}
+ if(!p){host.innerHTML=`<p class="profile-status">${escapeProfileText(emptyLabels[siteLanguage]||emptyLabels.lv)}</p><button class="panel-action" onclick="loadProfileEditor()">${escapeProfileText(editLabels[siteLanguage]||editLabels.lv)}</button>`;return;}
+ const photos=Array.isArray(p.photos)?p.photos:[];const urls=[p.main_photo,...photos].filter((url,i,all)=>url&&all.indexOf(url)===i);
+ const fields=[];
+ if(p.age)fields.push([t.age,p.age]);
+ if(p.gender)fields.push([t.gender,publicGender(p.gender)]);
+ if(p.orientation)fields.push([t.orientation,publicOrientation(p.orientation)]);
+ if(p.zodiac_sign)fields.push([t.zodiac,p.zodiac_sign]);
+ if(p.faith)fields.push([t.faith,publicFaith(p.faith)]);
+ const location=[p.city,countryNameFromCode(p.country_code)].filter(Boolean).join(", ");if(location)fields.push([t.location,location]);
+ const hobbies=publicHobbies(p.hobbies,p.hobby_other);
+ host.innerHTML=`<div class="public-profile-detail"><h3 style="color:#ffd36b">${escapeProfileText(p.nickname||"")}</h3><div class="public-profile-gallery">${urls.map(url=>`<img src="${escapeProfileText(url)}" alt="">`).join("")}</div>${fields.map(([label,value])=>`<p><strong>${escapeProfileText(label)}:</strong> ${escapeProfileText(value)}</p>`).join("")}${hobbies.length?`<p><strong>${escapeProfileText(t.hobbies)}:</strong> ${hobbies.map(escapeProfileText).join(" · ")}</p>`:""}${p.bio?`<p><strong>${escapeProfileText(t.about)}:</strong><br>${escapeProfileText(p.bio).replace(/\n/g,"<br>")}</p>`:""}<button type="button" class="panel-action" style="margin-top:16px" onclick="loadProfileEditor()">${escapeProfileText(editLabels[siteLanguage]||editLabels.lv)}</button></div>`;
+}
+
 async function loadProfileEditor(){
-  const host=document.getElementById("profileEditor");
+  const host=document.getElementById("ownProfileHost");
   if(!host)return;
   const t=PT();
   const {data:{user},error:authError}=await supabaseClient.auth.getUser();
@@ -505,6 +528,7 @@ async function loadProfileEditor(){
   const existingExtras=profilePhotoRows.filter(x=>!x.is_main);
   const photoItems=[...(existingMain?[{url:existingMain,main:true}]:[]),...existingExtras.map(x=>({url:x.photo_url,main:false}))];
   host.innerHTML=`
+    <button type="button" class="action-button" style="margin-bottom:12px" onclick="loadOwnProfileView()">← ${siteLanguage==="ru"?"Мой профиль":siteLanguage==="de"?"Mein Profil":siteLanguage==="en"?"My profile":siteLanguage==="lt"?"Mano profilis":siteLanguage==="et"?"Minu profiil":siteLanguage==="pl"?"Mój profil":"Mans profils"}</button>
     <form class="profile-form" onsubmit="saveProfile(event)">
       <h3>${t.personal}</h3>
       <label for="profileNickname">${t.nickname}</label>
