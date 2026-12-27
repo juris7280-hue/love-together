@@ -83,6 +83,7 @@ h2{color:#ffd36b;text-align:center}
 #panelWindow.profiles-mode .public-profile-detail p{padding:11px 14px;margin:0 0 10px;border-left:2px solid rgba(255,211,107,.72);border-radius:0 12px 12px 0;background:linear-gradient(100deg,rgba(255,255,255,.075),rgba(255,255,255,.025));line-height:1.55}
 #panelWindow.profiles-mode .public-profile-detail p strong{color:#ffe0a0;display:block;font-size:12px;letter-spacing:.45px;text-transform:uppercase;margin-bottom:3px}
 #panelWindow.profiles-mode .public-profile-detail .action-button{background:linear-gradient(110deg,#ffd36b,#ff9cba);color:#421044;border:1px solid rgba(255,255,255,.55);box-shadow:0 4px 14px rgba(255,105,180,.15)}
+#panelWindow.profiles-mode .profile-like-action{display:block;margin:18px auto 0;min-width:190px;padding:12px 24px;font-size:15px}#panelWindow.profiles-mode .profile-like-status{text-align:center;margin:10px 0 0;color:#ffe7f7;font-size:13px;line-height:1.4}
 @media(max-width:600px){#panelWindow.profiles-mode .public-profile-layout{grid-template-columns:1fr;gap:16px}#panelWindow.profiles-mode .public-profile-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#panelWindow.profiles-mode .public-profile-gallery img{max-height:210px}#panelWindow.profiles-mode .public-profile-gallery img:first-child{max-height:280px}#panelWindow.profiles-mode{padding:10px}#panelWindow.profiles-mode .section-box{margin:2vh auto;padding:16px;border-radius:20px}#panelWindow.profiles-mode .public-profile-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}}
 .hobby-list{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 10px}
 .hobby-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #e65bc0;border-radius:18px;padding:9px 12px;background:#4b124e;color:#fff;cursor:pointer;font-size:13px;transition:background .15s,border-color .15s,transform .15s}.hobby-chip:active{transform:scale(.97)}.hobby-icon{font-size:19px;line-height:1}
@@ -408,13 +409,13 @@ if(type==="profiles")loadPublicProfiles();
 
 
 const publicProfileText={
- lv:{loading:"Ielādē ieteiktos profilus...",signIn:"Lai apskatītu ieteiktos profilus, pieslēdzies savam kontam.",empty:"Pašlaik nav citu pieejamu profilu.",error:"Neizdevās ielādēt profilus:",age:"Vecums",gender:"Dzimums",orientation:"Orientācija",zodiac:"Horoskops",faith:"Ticība un pārliecība",hobbies:"Hobiji un intereses",location:"Atrašanās vieta",about:"Par mani",back:"← Atpakaļ pie profiliem",woman:"Sieviete",man:"Vīrietis",nonbinary:"Nebinārs",other:"Cits"},
- ru:{loading:"Загрузка рекомендуемых профилей...",signIn:"Войди в аккаунт, чтобы просматривать профили.",empty:"Пока нет других доступных профилей.",error:"Не удалось загрузить профили:",age:"Возраст",gender:"Пол",orientation:"Ориентация",zodiac:"Знак зодиака",faith:"Вера и убеждения",hobbies:"Хобби и интересы",location:"Местоположение",about:"О себе",back:"← Назад к профилям",woman:"Женщина",man:"Мужчина",nonbinary:"Небинарный",other:"Другое"},
- de:{loading:"Empfohlene Profile werden geladen...",signIn:"Melde dich an, um Profile anzusehen.",empty:"Derzeit sind keine weiteren Profile verfügbar.",error:"Profile konnten nicht geladen werden:",age:"Alter",gender:"Geschlecht",orientation:"Orientierung",zodiac:"Sternzeichen",faith:"Glaube und Überzeugungen",hobbies:"Hobbys und Interessen",location:"Standort",about:"Über mich",back:"← Zurück zu den Profilen",woman:"Frau",man:"Mann",nonbinary:"Nichtbinär",other:"Andere"},
- en:{loading:"Loading suggested profiles...",signIn:"Log in to browse suggested profiles.",empty:"There are no other profiles available yet.",error:"Could not load profiles:",age:"Age",gender:"Gender",orientation:"Orientation",zodiac:"Zodiac sign",faith:"Faith and beliefs",hobbies:"Hobbies and interests",location:"Location",about:"About me",back:"← Back to profiles",woman:"Woman",man:"Man",nonbinary:"Non-binary",other:"Other"},
- lt:{loading:"Įkeliami rekomenduojami profiliai...",signIn:"Prisijunk, kad galėtum peržiūrėti profilius.",empty:"Kol kas nėra kitų profilių.",error:"Nepavyko įkelti profilių:",age:"Amžius",gender:"Lytis",orientation:"Orientacija",zodiac:"Zodiako ženklas",faith:"Tikėjimas ir įsitikinimai",hobbies:"Pomėgiai ir interesai",location:"Vieta",about:"Apie mane",back:"← Atgal į profilius",woman:"Moteris",man:"Vyras",nonbinary:"Nebinarinis",other:"Kita"},
- et:{loading:"Soovitatud profiilide laadimine...",signIn:"Profiilide vaatamiseks logi sisse.",empty:"Praegu pole teisi profiile saadaval.",error:"Profiilide laadimine ebaõnnestus:",age:"Vanus",gender:"Sugu",orientation:"Orientatsioon",zodiac:"Tähtkuju",faith:"Usk ja veendumused",hobbies:"Hobid ja huvid",location:"Asukoht",about:"Minust",back:"← Tagasi profiilide juurde",woman:"Naine",man:"Mees",nonbinary:"Mittebinaarne",other:"Muu"},
- pl:{loading:"Ładowanie polecanych profili...",signIn:"Zaloguj się, aby przeglądać profile.",empty:"Na razie nie ma innych dostępnych profili.",error:"Nie udało się załadować profili:",age:"Wiek",gender:"Płeć",orientation:"Orientacja",zodiac:"Znak zodiaku",faith:"Wiara i przekonania",hobbies:"Zainteresowania i hobby",location:"Lokalizacja",about:"O mnie",back:"← Wróć do profili",woman:"Kobieta",man:"Mężczyzna",nonbinary:"Osoba niebinarna",other:"Inna"}
+ lv:{loading:"Ielādē ieteiktos profilus...",signIn:"Lai apskatītu ieteiktos profilus, pieslēdzies savam kontam.",empty:"Pašlaik nav citu pieejamu profilu.",error:"Neizdevās ielādēt profilus:",age:"Vecums",gender:"Dzimums",orientation:"Orientācija",zodiac:"Horoskops",faith:"Ticība un pārliecība",hobbies:"Hobiji un intereses",location:"Atrašanās vieta",about:"Par mani",back:"← Atpakaļ pie profiliem",woman:"Sieviete",man:"Vīrietis",nonbinary:"Nebinārs",other:"Cits",like:"❤️ Patīk",liked:"❤️ Patīk atzīmēts!",likeError:"Neizdevās atzīmēt Patīk:"},
+ ru:{loading:"Загрузка рекомендуемых профилей...",signIn:"Войди в аккаунт, чтобы просматривать профили.",empty:"Пока нет других доступных профилей.",error:"Не удалось загрузить профили:",age:"Возраст",gender:"Пол",orientation:"Ориентация",zodiac:"Знак зодиака",faith:"Вера и убеждения",hobbies:"Хобби и интересы",location:"Местоположение",about:"О себе",back:"← Назад к профилям",woman:"Женщина",man:"Мужчина",nonbinary:"Небинарный",other:"Другое",like:"❤️ Нравится",liked:"❤️ Отметка сохранена!",likeError:"Не удалось поставить отметку:"},
+ de:{loading:"Empfohlene Profile werden geladen...",signIn:"Melde dich an, um Profile anzusehen.",empty:"Derzeit sind keine weiteren Profile verfügbar.",error:"Profile konnten nicht geladen werden:",age:"Alter",gender:"Geschlecht",orientation:"Orientierung",zodiac:"Sternzeichen",faith:"Glaube und Überzeugungen",hobbies:"Hobbys und Interessen",location:"Standort",about:"Über mich",back:"← Zurück zu den Profilen",woman:"Frau",man:"Mann",nonbinary:"Nichtbinär",other:"Andere",like:"❤️ Gefällt mir",liked:"❤️ Gefällt mir gespeichert!",likeError:"Gefällt mir konnte nicht gespeichert werden:"},
+ en:{loading:"Loading suggested profiles...",signIn:"Log in to browse suggested profiles.",empty:"There are no other profiles available yet.",error:"Could not load profiles:",age:"Age",gender:"Gender",orientation:"Orientation",zodiac:"Zodiac sign",faith:"Faith and beliefs",hobbies:"Hobbies and interests",location:"Location",about:"About me",back:"← Back to profiles",woman:"Woman",man:"Man",nonbinary:"Non-binary",other:"Other",like:"❤️ Like",liked:"❤️ Like saved!",likeError:"Could not save like:"},
+ lt:{loading:"Įkeliami rekomenduojami profiliai...",signIn:"Prisijunk, kad galėtum peržiūrėti profilius.",empty:"Kol kas nėra kitų profilių.",error:"Nepavyko įkelti profilių:",age:"Amžius",gender:"Lytis",orientation:"Orientacija",zodiac:"Zodiako ženklas",faith:"Tikėjimas ir įsitikinimai",hobbies:"Pomėgiai ir interesai",location:"Vieta",about:"Apie mane",back:"← Atgal į profilius",woman:"Moteris",man:"Vyras",nonbinary:"Nebinarinis",other:"Kita",like:"❤️ Patinka",liked:"❤️ Patinka pažymėta!",likeError:"Nepavyko pažymėti:"},
+ et:{loading:"Soovitatud profiilide laadimine...",signIn:"Profiilide vaatamiseks logi sisse.",empty:"Praegu pole teisi profiile saadaval.",error:"Profiilide laadimine ebaõnnestus:",age:"Vanus",gender:"Sugu",orientation:"Orientatsioon",zodiac:"Tähtkuju",faith:"Usk ja veendumused",hobbies:"Hobid ja huvid",location:"Asukoht",about:"Minust",back:"← Tagasi profiilide juurde",woman:"Naine",man:"Mees",nonbinary:"Mittebinaarne",other:"Muu",like:"❤️ Meeldib",liked:"❤️ Märge salvestatud!",likeError:"Märget ei saanud salvestada:"},
+ pl:{loading:"Ładowanie polecanych profili...",signIn:"Zaloguj się, aby przeglądać profile.",empty:"Na razie nie ma innych dostępnych profili.",error:"Nie udało się załadować profili:",age:"Wiek",gender:"Płeć",orientation:"Orientacja",zodiac:"Znak zodiaku",faith:"Wiara i przekonania",hobbies:"Zainteresowania i hobby",location:"Lokalizacja",about:"O mnie",back:"← Wróć do profili",woman:"Kobieta",man:"Mężczyzna",nonbinary:"Osoba niebinarna",other:"Inna",like:"❤️ Lubię to",liked:"❤️ Polubienie zapisane!",likeError:"Nie udało się polubić:"}
 };
 function publicGender(value){const t=publicProfileText[siteLanguage]||publicProfileText.lv;return ({woman:t.woman,man:t.man,nonbinary:t.nonbinary,other:t.other})[value]||value||"";}
 function publicOrientation(value){const t=PT();return ({heterosexual:t.heterosexual,gay:t.gay,bisexual:t.bisexual,pansexual:t.pansexual})[value]||value||"";}
@@ -444,8 +445,41 @@ function showPublicProfile(index){
  if(p.faith)fields.push([t.faith,publicFaith(p.faith)]);
  const location=[p.city,countryNameFromCode(p.country_code)].filter(Boolean).join(", ");if(location)fields.push([t.location,location]);
  const hobbies=publicHobbies(p.hobbies,p.hobby_other);
- host.innerHTML=`<div class="public-profile-detail"><button type="button" class="action-button" id="publicProfilesBack">${escapeProfileText(t.back)}</button><h3 style="color:#ffd36b">${escapeProfileText(p.nickname||"")}</h3><div class="public-profile-layout"><div class="public-profile-gallery">${urls.map(url=>`<img src="${escapeProfileText(url)}" alt="">`).join("")}</div><div class="public-profile-info">${fields.map(([label,value])=>`<p><strong>${escapeProfileText(label)}:</strong> ${escapeProfileText(value)}</p>`).join("")}${hobbies.length?`<p><strong>${escapeProfileText(t.hobbies)}:</strong> ${hobbies.map(escapeProfileText).join(" · ")}</p>`:""}${p.bio?`<p><strong>${escapeProfileText(t.about)}:</strong><br>${escapeProfileText(p.bio).replace(/\n/g,"<br>")}</p>`:""}</div></div></div>`;
+ host.innerHTML=`<div class="public-profile-detail"><button type="button" class="action-button" id="publicProfilesBack">${escapeProfileText(t.back)}</button><h3 style="color:#ffd36b">${escapeProfileText(p.nickname||"")}</h3><div class="public-profile-layout"><div class="public-profile-gallery">${urls.map(url=>`<img src="${escapeProfileText(url)}" alt="">`).join("")}</div><div class="public-profile-info">${fields.map(([label,value])=>`<p><strong>${escapeProfileText(label)}:</strong> ${escapeProfileText(value)}</p>`).join("")}${hobbies.length?`<p><strong>${escapeProfileText(t.hobbies)}:</strong> ${hobbies.map(escapeProfileText).join(" · ")}</p>`:""}${p.bio?`<p><strong>${escapeProfileText(t.about)}:</strong><br>${escapeProfileText(p.bio).replace(/\\n/g,"<br>")}</p>`:""}</div></div><button type="button" class="action-button profile-like-action" id="likeProfileButton">${escapeProfileText(t.like)}</button><p class="profile-like-status" id="likeProfileStatus" role="status"></p></div>`;
  document.getElementById("publicProfilesBack").addEventListener("click",loadPublicProfiles);
+ setupProfileLike(p);
+}
+async function setupProfileLike(profile){
+ const button=document.getElementById("likeProfileButton");
+ const status=document.getElementById("likeProfileStatus");
+ if(!button||!status)return;
+ const t=publicProfileText[siteLanguage]||publicProfileText.lv;
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+ if(authError||!user){button.disabled=true;status.textContent=t.signIn;return;}
+ if(user.id===profile.user_id){button.disabled=true;button.hidden=true;return;}
+ const {data,error}=await supabaseClient.from("profile_likes").select("id")
+   .eq("user_id",user.id).eq("liked_user_id",profile.user_id).maybeSingle();
+ if(error){button.disabled=true;status.textContent=t.likeError+" "+error.message;return;}
+ if(data){button.disabled=true;button.textContent=t.liked;return;}
+ button.addEventListener("click",()=>saveProfileLike(profile.user_id,button,status));
+}
+async function saveProfileLike(targetUserId,button,status){
+ const t=publicProfileText[siteLanguage]||publicProfileText.lv;
+ button.disabled=true;
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+ if(authError||!user){status.textContent=t.signIn;button.disabled=false;return;}
+ const {error}=await supabaseClient.from("profile_likes").insert({
+   user_id:user.id,
+   liked_user_id:targetUserId
+ });
+ if(error){
+   if(error.code==="23505"){button.textContent=t.liked;status.textContent=t.liked;return;}
+   status.textContent=t.likeError+" "+error.message;
+   button.disabled=false;
+   return;
+ }
+ button.textContent=t.liked;
+ status.textContent=t.liked;
 }
 
 const europeanCountries = [
